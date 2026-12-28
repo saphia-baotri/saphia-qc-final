@@ -1,0 +1,1486 @@
+/* ============================================================================
+ * SAPPHIRE PACKAGING CO., LTD — QC & QA INDUSTRIAL ENTERPRISE SAAS SYSTEM
+ * Standard: Saphia Navy #23265A | Sapphire Blue #0095D9 | JetBrains Mono
+ * ============================================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap');
+
+:root {
+  /* Surface & Slate Tokens */
+  --bg-page: #EEF2F6;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F1F5F9;
+  --bg-hover: #F8FAFC;
+  --border-color: #E2E8F0;
+  --border-strong: #CBD5E1;
+
+  /* Text Hierarchy */
+  --text-primary: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #64748B;
+  --text-light: #94A3B8;
+
+  /* Saphia Official Brand Colors */
+  --brand-navy: #23265A;
+  --brand-navy-hover: #1A1C46;
+  --brand-sapphire: #0095D9;
+  --brand-sapphire-bg: #F0F9FF;
+  --brand-sapphire-border: #BAE6FD;
+
+  /* Semantic Status Colors (Andon Live System) */
+  --andon-red: #DC2626;
+  --andon-red-bg: #FEF2F2;
+  --andon-red-border: #FECACA;
+
+  --andon-amber: #D97706;
+  --andon-amber-bg: #FFFBEB;
+  --andon-amber-border: #FDE68A;
+
+  --andon-green: #16A34A;
+  --andon-green-bg: #F0FDF4;
+  --andon-green-border: #BBF7D0;
+
+  /* Industrial Radii & Shadows */
+  --radius-card: 8px;
+  --radius-sm: 6px;
+  --shadow-card: 0 1px 3px 0 rgba(15, 23, 42, 0.06), 0 1px 2px -1px rgba(15, 23, 42, 0.04);
+  --shadow-float: 0 4px 12px -2px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Global Font & Surface Overrides */
+html, body {
+  font-family: var(--font-sans) !important;
+  background-color: var(--bg-page) !important;
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden !important;
+  max-width: 100vw;
+}
+
+/* Technical Monospace Elements */
+.font-mono, 
+[data-mono],
+input[type="number"],
+input.font-mono,
+td.font-mono,
+span.font-mono {
+  font-family: var(--font-mono) !important;
+  font-variant-numeric: tabular-nums !important;
+  letter-spacing: -0.02em !important;
+}
+
+/* ==========================================================================
+ * TOPBAR HEADER — CRISP WHITE INDUSTRIAL THEME (COMPACT ~75PX)
+ * Standard: Clean White Surface #FFFFFF | Sapphire Accent #0095D9
+ * ========================================================================== */
+header,
+header.bg-\[\#23265A\],
+header.bg-\[\#1E3A5F\] {
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+  color: var(--text-primary) !important;
+  border-bottom: 1px solid var(--border-color) !important;
+  box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.04), 0 1px 2px -1px rgba(15, 23, 42, 0.02) !important;
+  position: relative;
+  z-index: 30;
+}
+
+/* Topbar container: thu gọn padding trên/dưới từ py-4 xuống 7px để giảm chiều cao */
+header > div.max-w-6xl,
+header > div.max-w-5xl {
+  padding-top: 7px !important;
+  padding-bottom: 7px !important;
+  gap: 8px !important;
+}
+
+/* Header Text Contrast Overrides */
+header h1,
+header h2 {
+  color: var(--text-primary) !important;
+}
+
+header p {
+  color: var(--text-muted) !important;
+}
+
+header .text-white\/60,
+header .text-white\/65,
+header .text-white\/70,
+header .text-white\/75 {
+  color: var(--text-muted) !important;
+}
+
+/* Brand Lockup Header Styling — Compact & Elegant */
+.saphia-brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.saphia-brand-logo {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+  background: #FFFFFF;
+}
+
+.saphia-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.saphia-brand-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-primary) !important;
+}
+
+.saphia-badge-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 5px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  background: var(--brand-sapphire-bg) !important;
+  color: var(--brand-sapphire) !important;
+  border: 1px solid var(--brand-sapphire-border) !important;
+  border-radius: 4px;
+  letter-spacing: 0.02em;
+}
+
+.saphia-brand-sub {
+  font-size: 10.5px;
+  color: var(--text-muted) !important;
+  font-weight: 500;
+}
+
+/* Header right-actions container: collapse any raw text nodes (like NVL/Cong Doan's un-nested 'Dữ liệu dùng chung') */
+header .ml-auto {
+  font-size: 0 !important;
+  line-height: 0 !important;
+  color: transparent !important;
+}
+
+.saphia-custom-ui {
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+  color: var(--text-primary) !important;
+}
+
+/* Hide all original elements inside header when unified custom UI is present */
+header .ml-auto > *:not(.saphia-custom-ui),
+header .ml-auto > button:not(.saphia-custom-btn),
+header .saphia-hidden-orig,
+header .saphia-brand-wrapper ~ div:not(.ml-auto),
+header .saphia-brand-wrapper ~ div.w-9.h-9,
+header .saphia-brand-wrapper ~ div.w-10.h-10 {
+  display: none !important;
+}
+
+/* Topbar Header Action Buttons (Phân hệ, Đăng xuất, Cập nhật, etc.) */
+.saphia-custom-btn,
+.app-switcher-trigger {
+  background-color: #FFFFFF !important;
+  color: var(--text-secondary) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 6px !important;
+  box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.04) !important;
+  font-weight: 600 !important;
+  font-size: 11.5px !important;
+  padding: 4px 9px !important;
+  min-height: 28px !important;
+  height: 28px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  transition: all 0.15s ease !important;
+}
+
+.app-switcher-trigger {
+  width: 28px !important;
+  height: 28px !important;
+  padding: 0 !important;
+}
+
+header button:not(nav button):hover,
+.saphia-custom-btn:hover,
+.app-switcher-trigger:hover {
+  background-color: var(--bg-hover) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-strong) !important;
+}
+
+header .btn-thoat:hover,
+.saphia-custom-btn.btn-thoat:hover {
+  background-color: var(--andon-red-bg) !important;
+  color: var(--andon-red) !important;
+  border-color: var(--andon-red-border) !important;
+}
+
+/* User Badge in Header */
+.saphia-user-identity {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: var(--text-primary) !important;
+}
+
+.saphia-user-badge,
+header span.rounded-full {
+  background-color: var(--bg-subtle) !important;
+  color: var(--text-secondary) !important;
+  border: 1px solid var(--border-color) !important;
+  font-size: 10.5px !important;
+  padding: 1px 7px !important;
+  border-radius: 9999px !important;
+  margin-left: 4px !important;
+  font-weight: 600 !important;
+}
+
+.saphia-telemetry-status {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  font-size: 11.5px !important;
+  color: var(--text-muted) !important;
+  font-weight: 500 !important;
+  white-space: nowrap !important;
+  margin: 0 2px !important;
+}
+
+header .text-right,
+header .ml-auto > div {
+  font-size: 11px !important;
+  line-height: 1.2 !important;
+}
+
+header .text-right .font-semibold,
+header .ml-auto > div > .font-semibold {
+  font-size: 12px !important;
+  color: var(--text-primary) !important;
+}
+
+/* Live Telemetry / Sync Indicator */
+header .telemetry-sync-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background-color: var(--andon-green);
+  display: inline-block;
+  margin-right: 5px;
+  box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.2);
+}
+
+/* Navigation Tab Bar — Compact & Modern Underline */
+.saphia-nav-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+header nav {
+  background-color: #FFFFFF !important;
+  border-top: 1px solid var(--border-color) !important;
+  overflow-x: auto !important;
+  scrollbar-width: none !important;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  min-height: 36px !important;
+  height: 36px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 2px !important;
+}
+
+header nav::-webkit-scrollbar {
+  display: none !important;
+  height: 0 !important;
+}
+
+/* Scroll Chevron Buttons on Left & Right */
+.nav-scroll-btn {
+  position: absolute;
+  top: 1px;
+  bottom: 0;
+  width: 32px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(4px);
+  color: var(--text-secondary);
+  cursor: pointer;
+  z-index: 25;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+.nav-scroll-btn:hover {
+  color: var(--brand-sapphire);
+  background: #FFFFFF;
+}
+
+.nav-scroll-btn:active {
+  transform: scale(0.92);
+}
+
+.nav-scroll-btn.nav-scroll-left {
+  left: 0;
+  border-right: 1px solid var(--border-color);
+  background: linear-gradient(to right, #FFFFFF 70%, rgba(255, 255, 255, 0.8));
+}
+
+.nav-scroll-btn.nav-scroll-right {
+  right: 0;
+  border-left: 1px solid var(--border-color);
+  background: linear-gradient(to left, #FFFFFF 70%, rgba(255, 255, 255, 0.8));
+}
+
+.nav-scroll-btn.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+/* Tabs inside Header Nav */
+header nav button {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 0 12px !important;
+  height: 36px !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  color: var(--text-muted) !important;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 2px solid transparent !important;
+  border-radius: 0 !important;
+  white-space: nowrap !important;
+  transition: all 0.15s ease !important;
+}
+
+header nav button svg {
+  width: 14px !important;
+  height: 14px !important;
+}
+
+header nav button:hover {
+  color: var(--text-primary) !important;
+  background-color: var(--bg-hover) !important;
+}
+
+/* Active Navigation Tab */
+header nav button.border-white,
+header nav button.text-white,
+header nav button.active {
+  color: var(--brand-sapphire) !important;
+  font-weight: 600 !important;
+  background-color: var(--brand-sapphire-bg) !important;
+  border-bottom: 2px solid var(--brand-sapphire) !important;
+}
+
+header nav button.border-white svg,
+header nav button.text-white svg,
+header nav button.active svg {
+  stroke: var(--brand-sapphire) !important;
+}
+
+/* Brand Primary Utility Classes (for body content buttons) */
+.bg-\[\#23265A\],
+.bg-\[\#1E3A5F\] {
+  --tw-bg-opacity: 1 !important;
+  background-color: var(--brand-navy) !important;
+}
+
+.bg-\[\#23265A\]\/10,
+.bg-\[\#1E3A5F\]\/10 {
+  background-color: rgba(35, 38, 90, 0.1) !important;
+}
+
+.bg-\[\#23265A\]\/5,
+.bg-\[\#1E3A5F\]\/5 {
+  background-color: rgba(35, 38, 90, 0.05) !important;
+}
+
+.text-\[\#23265A\],
+.text-\[\#1E3A5F\] {
+  --tw-text-opacity: 1 !important;
+  color: var(--brand-navy) !important;
+}
+
+.border-\[\#23265A\],
+.border-\[\#1E3A5F\] {
+  --tw-border-opacity: 1 !important;
+  border-color: var(--brand-navy) !important;
+}
+
+.border-\[\#23265A\]\/50 {
+  border-color: rgba(35, 38, 90, 0.5) !important;
+}
+
+.accent-\[\#23265A\],
+.accent-\[\#1E3A5F\] {
+  accent-color: var(--brand-navy) !important;
+}
+
+.hover\:bg-\[\#1A1C46\]:hover,
+.hover\:bg-\[\#16304F\]:hover,
+.hover\:bg-\[\#16304d\]:hover,
+.hover\:bg-\[\#23265A\]:hover,
+.hover\:bg-\[\#1E3A5F\]:hover {
+  --tw-bg-opacity: 1 !important;
+  background-color: var(--brand-navy-hover) !important;
+}
+
+.hover\:bg-\[\#23265A\]\/5:hover,
+.hover\:bg-\[\#1E3A5F\]\/5:hover {
+  background-color: rgba(35, 38, 90, 0.05) !important;
+}
+
+.hover\:border-\[\#23265A\]:hover,
+.hover\:border-\[\#1E3A5F\]:hover {
+  border-color: var(--brand-navy) !important;
+}
+
+.hover\:text-\[\#23265A\]:hover,
+.hover\:text-\[\#1E3A5F\]:hover {
+  color: var(--brand-navy) !important;
+}
+
+.focus\:border-\[\#23265A\]:focus,
+.focus\:border-\[\#1E3A5F\]:focus {
+  border-color: var(--brand-navy) !important;
+}
+
+.focus\:ring-\[\#23265A\]\/20:focus,
+.focus\:ring-\[\#1E3A5F\]\/20:focus {
+  --tw-ring-color: rgba(35, 38, 90, 0.2) !important;
+}
+
+.focus\:ring-\[\#23265A\]\/15:focus {
+  --tw-ring-color: rgba(35, 38, 90, 0.15) !important;
+}
+
+/* Industrial Card Polish (Anti-AI Rule: 8px radius, crisp subtle border) */
+.bg-white.rounded-xl,
+.bg-white.rounded-2xl {
+  border-radius: var(--radius-card) !important;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: var(--shadow-card) !important;
+}
+
+/* Inputs & Form Elements */
+input, select, textarea {
+  border-radius: var(--radius-sm) !important;
+  border: 1px solid var(--border-color) !important;
+  font-family: inherit;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--brand-sapphire) !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(0, 149, 217, 0.15) !important;
+}
+
+/* Buttons Polish */
+button {
+  border-radius: var(--radius-sm) !important;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+/* Andon Status Badges */
+.andon-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.andon-badge.pass {
+  background: var(--andon-green-bg);
+  color: var(--andon-green);
+  border: 1px solid var(--andon-green-border);
+}
+
+.andon-badge.fail {
+  background: var(--andon-red-bg);
+  color: var(--andon-red);
+  border: 1px solid var(--andon-red-border);
+}
+
+.andon-badge.amber {
+  background: var(--andon-amber-bg);
+  color: var(--andon-amber);
+  border: 1px solid var(--andon-amber-border);
+}
+
+.andon-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+}
+
+.andon-badge.pass .andon-dot { background: var(--andon-green); }
+.andon-badge.fail .andon-dot { background: var(--andon-red); }
+.andon-badge.amber .andon-dot { background: var(--andon-amber); }
+
+/* ==========================================================================
+ * ENTERPRISE TABLE SYSTEM — UNIFIED INDUSTRIAL COLORS & STICKY CELLS
+ * Ensures 100% synchronized colors across Saphia Navy #23265A, slate & zebra rows
+ * ========================================================================== */
+
+/* Border separate ensures crisp sticky cell borders without visual clipping */
+.overflow-x-auto table {
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+}
+
+/* Sticky first column on dynamic measurement tables */
+.overflow-x-auto table th:first-child,
+.overflow-x-auto table td:first-child {
+  position: sticky !important;
+  left: 0 !important;
+  z-index: 3;
+  box-shadow: 2px 0 4px -2px rgba(15, 23, 42, 0.12);
+}
+
+/* 1. Header Cells (thead th:first-child) — Match Header Background & Text Color */
+/* A. Saphia Navy Headers (#23265A / #1E3A5F) & White Text Headers */
+.overflow-x-auto table thead tr.bg-\[\#23265A\] th:first-child,
+.overflow-x-auto table thead tr.bg-\[\#1E3A5F\] th:first-child,
+.overflow-x-auto table thead.bg-\[\#23265A\] th:first-child,
+.overflow-x-auto table thead.bg-\[\#1E3A5F\] th:first-child,
+.overflow-x-auto table thead tr.text-white th:first-child,
+.overflow-x-auto table thead.text-white th:first-child,
+.overflow-x-auto table thead th.bg-\[\#23265A\]:first-child,
+.overflow-x-auto table thead th.bg-\[\#1E3A5F\]:first-child {
+  background-color: #23265A !important;
+  color: #FFFFFF !important;
+  z-index: 12 !important;
+}
+
+/* B. Slate & Light Headers (bg-slate-100, bg-slate-50) */
+.overflow-x-auto table thead tr.bg-slate-100 th:first-child,
+.overflow-x-auto table thead tr.bg-slate-50 th:first-child,
+.overflow-x-auto table thead.bg-slate-100 th:first-child {
+  background-color: #F1F5F9 !important;
+  color: #334155 !important;
+  z-index: 12 !important;
+}
+
+/* C. Default fallback for thead th:first-child — prioritize Saphia Navy if text is light/white */
+.overflow-x-auto table thead th:first-child {
+  background-color: #23265A !important;
+  color: #FFFFFF !important;
+  z-index: 12 !important;
+}
+
+.overflow-x-auto table thead:not(.text-white):not(.bg-\[\#23265A\]) tr:not(.text-white):not(.bg-\[\#23265A\]) th:first-child {
+  background-color: #F8FAFC !important;
+  color: #334155 !important;
+}
+
+/* 2. Body Cells (tbody td:first-child) — Match Row Surface & Zebra Colors */
+.overflow-x-auto table tbody td:first-child {
+  background-color: #FFFFFF;
+}
+
+/* Zebra / Alternating Rows */
+.overflow-x-auto table tbody tr:nth-child(even) td:first-child,
+.overflow-x-auto table tbody tr.bg-\[\#F8F9FA\] td:first-child,
+.overflow-x-auto table tbody tr.bg-slate-50 td:first-child {
+  background-color: #F8FAFC !important;
+}
+
+/* Row Hover */
+.overflow-x-auto table tbody tr:hover td:first-child {
+  background-color: var(--bg-hover) !important;
+}
+
+/* Status / Alert Highlight Rows */
+.overflow-x-auto table tbody tr.bg-amber-50 td:first-child,
+.overflow-x-auto table tbody tr[class*="amber"] td:first-child {
+  background-color: #FFFBEB !important;
+}
+
+.overflow-x-auto table tbody tr.bg-red-50 td:first-child,
+.overflow-x-auto table tbody tr[class*="red"] td:first-child {
+  background-color: #FEF2F2 !important;
+}
+
+.overflow-x-auto table tbody tr.bg-emerald-50 td:first-child,
+.overflow-x-auto table tbody tr.bg-green-50 td:first-child {
+  background-color: #F0FDF4 !important;
+}
+
+/* Table borders and cell padding polish */
+.overflow-x-auto table th,
+.overflow-x-auto table td {
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* In print, disable sticky positioning so PDF/Paper prints cleanly */
+@media print {
+  .overflow-x-auto table th:first-child,
+  .overflow-x-auto table td:first-child {
+    position: static !important;
+    box-shadow: none !important;
+  }
+}
+
+/* Mobile Bottom Navigation Bar (Screens < 768px) */
+@media (max-width: 767px) {
+  /* Add padding bottom so content isn't covered by bottom nav */
+  body {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom, 16px)) !important;
+  }
+
+  main,
+  #root main,
+  .min-h-screen > main {
+    padding-bottom: calc(100px + env(safe-area-inset-bottom, 20px)) !important;
+  }
+
+  /* Make sure sticky bottom summary / action bars dock nicely ABOVE the mobile bottom nav */
+  .lg\:hidden.sticky.bottom-0,
+  div[class*="sticky bottom-0"],
+  .qc-mobile-sticky-actions {
+    bottom: calc(56px + env(safe-area-inset-bottom, 0px)) !important;
+    z-index: 50 !important;
+  }
+
+  .qc-mobile-bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: calc(56px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    z-index: 999;
+    box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.04);
+  }
+
+  .qc-bottom-tab-btn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 0;
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 500;
+    gap: 3px;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: color 0.15s ease;
+  }
+
+  .qc-bottom-tab-btn:active {
+    transform: scale(0.96);
+  }
+
+  .qc-bottom-tab-btn.active {
+    color: var(--brand-sapphire) !important;
+    font-weight: 700 !important;
+  }
+
+  .qc-bottom-tab-btn svg {
+    width: 20px;
+    height: 20px;
+    transition: transform 0.15s ease, stroke 0.15s ease;
+  }
+
+  .qc-bottom-tab-btn.active svg {
+    transform: scale(1.1);
+    stroke: var(--brand-sapphire) !important;
+  }
+
+  /* Sticky Action Bar on Mobile Form Editing */
+  .qc-mobile-sticky-actions {
+    position: fixed;
+    bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+    left: 0;
+    right: 0;
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    gap: 8px;
+    z-index: 998;
+    box-shadow: 0 -4px 12px rgba(15, 23, 42, 0.06);
+  }
+
+  /* Hide redundant header nav on mobile when bottom nav is active */
+  header nav {
+    padding-top: 2px !important;
+    padding-bottom: 2px !important;
+  }
+}
+
+/* Desktop styles: Hide mobile bottom nav */
+@media (min-width: 768px) {
+  .qc-mobile-bottom-nav,
+  .qc-mobile-sticky-actions {
+    display: none !important;
+  }
+}
+
+/* App Switcher Dropdown Modal */
+.app-switcher-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 60px 16px 16px;
+}
+
+.app-switcher-panel {
+  width: 320px;
+  background: #FFFFFF;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.15);
+  overflow: hidden;
+}
+
+.app-switcher-header {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.app-switcher-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 12px;
+}
+
+.app-switcher-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 12px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background: #FFFFFF;
+  text-decoration: none;
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 600;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+
+.app-switcher-item:hover {
+  background: var(--bg-subtle);
+  border-color: var(--brand-sapphire-border);
+  color: var(--brand-sapphire);
+}
+
+.app-switcher-item.active {
+  background: var(--brand-sapphire-bg);
+  border-color: var(--brand-sapphire);
+  color: var(--brand-navy);
+}
+
+.app-switcher-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-subtle);
+  color: var(--brand-navy);
+}
+
+.app-switcher-item.active .app-switcher-icon {
+  background: var(--brand-navy);
+  color: #FFFFFF;
+}
+
+/* Quick Toast Notification for mobile / actions */
+.saphia-toast {
+  position: fixed;
+  bottom: calc(72px + env(safe-area-inset-bottom, 12px));
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  background: rgba(15, 23, 42, 0.92);
+  color: #FFFFFF;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(8px);
+  z-index: 2000;
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+}
+.saphia-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ==========================================================================
+ * UNIFIED SETTINGS HUB — TRUNG TÂM CÀI ĐẶT HỢP NHẤT TOÀN DIỆN
+ * ========================================================================== */
+
+.saphia-settings-hub-card {
+  background: #FFFFFF;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-card);
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.saphia-settings-groups-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: #F1F5F9;
+  padding: 6px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  margin-bottom: 20px;
+}
+
+.saphia-group-tab-btn {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: center;
+}
+
+.saphia-group-tab-btn:hover {
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--text-primary);
+}
+
+.saphia-group-tab-btn.active {
+  background: #FFFFFF !important;
+  color: var(--brand-navy) !important;
+  border-color: var(--border-color) !important;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06) !important;
+  font-weight: 700;
+}
+
+.saphia-group-tab-btn .group-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.saphia-group-tab-btn .group-desc {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 400;
+  margin-top: 3px;
+}
+
+.saphia-group-tab-btn.active .group-desc {
+  color: var(--brand-sapphire);
+  font-weight: 500;
+}
+
+/* Sub-nav buttons inside Settings */
+.saphia-settings-subnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 14px;
+  background: #FFFFFF;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-color);
+  margin-bottom: 18px;
+}
+
+.saphia-subtab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.saphia-subtab-btn:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.saphia-subtab-btn.active {
+  background: var(--brand-navy) !important;
+  border-color: var(--brand-navy) !important;
+  color: #FFFFFF !important;
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(35, 38, 90, 0.2);
+}
+
+/* ==========================================================================
+ * INDUSTRIAL HORIZONTAL SCROLLBAR & TABLE CONTROLS
+ * ========================================================================== */
+
+.overflow-x-auto {
+  overflow-x: auto !important;
+  max-width: 100% !important;
+  scrollbar-width: thin !important;
+  scrollbar-color: #94A3B8 #F1F5F9 !important;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+.overflow-x-auto::-webkit-scrollbar {
+  height: 8px !important;
+  display: block !important;
+}
+
+.overflow-x-auto::-webkit-scrollbar-track {
+  background: #F1F5F9 !important;
+  border-radius: 4px !important;
+}
+
+.overflow-x-auto::-webkit-scrollbar-thumb {
+  background: #CBD5E1 !important;
+  border-radius: 4px !important;
+}
+
+.overflow-x-auto::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8 !important;
+}
+
+/* Chỉ bảng danh sách nhiều cột mới áp dụng min-width để cuộn ngang nội bộ, tránh vỡ cột */
+.overflow-x-auto > table:has(th:nth-child(8)) {
+  min-width: 1100px;
+}
+
+/* Bổ sung đầy đủ các class chiều cao cuộn & sticky header thiếu trong CSS biên dịch sẵn */
+.max-h-\[50vh\] { max-height: 50vh !important; }
+.max-h-\[60vh\] { max-height: 60vh !important; }
+.max-h-\[65vh\] { max-height: 65vh !important; }
+.max-h-\[70vh\] { max-height: 70vh !important; }
+.max-h-\[75vh\] { max-height: 75vh !important; }
+.max-h-\[80vh\] { max-height: 80vh !important; }
+
+.overflow-y-auto {
+  overflow-y: auto !important;
+  scrollbar-width: thin;
+  scrollbar-color: #CBD5E1 #F8FAFC;
+}
+
+table thead tr.sticky.top-0 th,
+table thead.sticky.top-0 th {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 10 !important;
+}
+
+/* Ẩn hoàn toàn các nút mũi tên cuộn nổi theo yêu cầu người dùng */
+.saphia-table-scroll-btn {
+  display: none !important;
+}
+
+/* Ẩn hoàn toàn mục Đánh giá chất lượng theo từng máy theo yêu cầu người dùng */
+#saphia-machine-eval-summary,
+.saphia-machine-eval-card,
+.saphia-print-machine-row {
+  display: none !important;
+}
+
+/* =========================================================================
+   SAPHIA PROFESSIONAL REPORT FRAME & UNIFIED TABLE DESIGN
+   Đồng bộ toàn diện khung và bảng báo cáo tổng hợp chất lượng
+   ========================================================================= */
+
+.print-area {
+  background: #FFFFFF !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.05), 0 2px 4px -2px rgba(15, 23, 42, 0.05) !important;
+  padding: 28px !important;
+  margin-top: 12px !important;
+}
+
+.print-area h2 {
+  font-size: 18px !important;
+  font-weight: 800 !important;
+  color: var(--text-primary) !important;
+  letter-spacing: 0.03em !important;
+  text-transform: uppercase !important;
+  margin-bottom: 4px !important;
+}
+
+.print-area h3 {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: var(--text-primary) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.03em !important;
+  margin-top: 24px !important;
+  margin-bottom: 10px !important;
+}
+
+.print-area h3::before {
+  content: "" !important;
+  display: inline-block !important;
+  width: 4px !important;
+  height: 14px !important;
+  background-color: var(--brand-sapphire) !important;
+  border-radius: 2px !important;
+}
+
+/* Thẻ tổng kết số phiếu / mẫu giữa 2 bảng */
+.print-area p.text-\[9px\] {
+  font-size: 11px !important;
+  color: var(--text-secondary) !important;
+  background-color: #F8FAFC !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 6px !important;
+  padding: 6px 14px !important;
+  display: inline-block !important;
+  margin-top: 10px !important;
+  font-weight: 500 !important;
+}
+
+/* Bảng báo cáo chuẩn SAPHIA */
+.print-area table,
+.saphia-unified-report-table {
+  width: 100% !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  border: 1px solid #CBD5E1 !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+  font-size: 11.5px !important;
+  margin-bottom: 6px !important;
+}
+
+/* Toàn bộ viền ô đồng nhất một màu xám tinh tế (#E2E8F0) */
+.print-area table th,
+.print-area table td,
+.saphia-unified-report-table th,
+.saphia-unified-report-table td {
+  border: none !important;
+  border-bottom: 1px solid #E2E8F0 !important;
+  border-right: 1px solid #E2E8F0 !important;
+  padding: 7px 10px !important;
+  line-height: 1.4 !important;
+}
+
+/* Ô cuối cùng mỗi hàng không có viền phải */
+.print-area table th:last-child,
+.print-area table td:last-child,
+.saphia-unified-report-table th:last-child,
+.saphia-unified-report-table td:last-child {
+  border-right: none !important;
+}
+
+/* Dòng cuối cùng không có viền dưới */
+.print-area table tbody tr:last-child td,
+.saphia-unified-report-table tbody tr:last-child td {
+  border-bottom: none !important;
+}
+
+/* Header bảng báo cáo: nền xám nhạt cao cấp #F8FAFC, chữ đậm thanh lịch */
+.print-area table thead tr,
+.saphia-unified-report-table thead tr {
+  background-color: #F8FAFC !important;
+}
+
+.print-area table thead th,
+.saphia-unified-report-table thead th {
+  color: var(--text-primary) !important;
+  font-weight: 700 !important;
+  font-size: 11px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.02em !important;
+  border-bottom: 2px solid #CBD5E1 !important;
+  padding-top: 9px !important;
+  padding-bottom: 9px !important;
+  white-space: normal !important;
+  word-break: break-word !important;
+  line-height: 1.3 !important;
+}
+
+/* Zebra striping cho dòng dữ liệu */
+.print-area table tbody tr:nth-child(even):not(.bg-slate-50),
+.saphia-unified-report-table tbody tr:nth-child(even):not(.bg-slate-50) {
+  background-color: #FAFAFA !important;
+}
+
+.print-area table tbody tr:hover:not(.bg-slate-50),
+.saphia-unified-report-table tbody tr:hover:not(.bg-slate-50) {
+  background-color: #F1F5F9 !important;
+}
+
+/* Hàng TỔNG CỘNG / TOÀN KỲ nổi bật */
+.print-area table tr.bg-slate-50,
+.print-area table tr:has(td[colspan]),
+.saphia-unified-report-table tr.bg-slate-50,
+.saphia-unified-report-table tr:has(td[colspan]) {
+  background-color: #F1F5F9 !important;
+  font-weight: 700 !important;
+}
+
+.print-area table tr.bg-slate-50 td,
+.print-area table tr:has(td[colspan]) td,
+.saphia-unified-report-table tr.bg-slate-50 td,
+.saphia-unified-report-table tr:has(td[colspan]) td {
+  border-top: 2px solid #CBD5E1 !important;
+  border-bottom: none !important;
+  font-weight: 700 !important;
+  color: var(--text-primary) !important;
+}
+
+/* Định dạng tỷ lệ cột đồng nhất (màn hình) */
+.saphia-report-table-detail {
+  table-layout: fixed !important;
+  width: 100% !important;
+}
+
+.saphia-report-table-detail th:nth-child(1),
+.saphia-report-table-detail td:nth-child(1) {
+  width: 5% !important;
+  min-width: 38px !important;
+  text-align: center !important;
+}
+
+.saphia-report-table-detail th:nth-child(2),
+.saphia-report-table-detail td:nth-child(2) {
+  width: 41% !important;
+  min-width: 140px !important;
+  text-align: left !important;
+}
+
+.saphia-report-table-detail th:nth-child(3),
+.saphia-report-table-detail td:nth-child(3) {
+  width: 14% !important;
+  min-width: 95px !important;
+  text-align: center !important;
+}
+
+.saphia-report-table-detail th:nth-child(4),
+.saphia-report-table-detail td:nth-child(4) {
+  width: 10% !important;
+  min-width: 65px !important;
+  text-align: center !important;
+}
+
+.saphia-report-table-detail th:nth-child(5),
+.saphia-report-table-detail td:nth-child(5),
+.saphia-report-table-detail th:nth-child(6),
+.saphia-report-table-detail td:nth-child(6),
+.saphia-report-table-detail th:nth-child(7),
+.saphia-report-table-detail td:nth-child(7) {
+  width: 10% !important;
+  min-width: 65px !important;
+  text-align: center !important;
+  font-family: var(--font-mono) !important;
+}
+
+.saphia-report-table-summary {
+  table-layout: fixed !important;
+  width: 100% !important;
+}
+
+.saphia-report-table-summary th:nth-child(1),
+.saphia-report-table-summary td:nth-child(1) {
+  width: 22% !important;
+  min-width: 100px !important;
+  text-align: left !important;
+}
+
+.saphia-report-table-summary th:nth-child(2),
+.saphia-report-table-summary td:nth-child(2) {
+  width: 26% !important;
+  min-width: 100px !important;
+  text-align: left !important;
+}
+
+.saphia-report-table-summary th:nth-child(3),
+.saphia-report-table-summary td:nth-child(3),
+.saphia-report-table-summary th:nth-child(4),
+.saphia-report-table-summary td:nth-child(4),
+.saphia-report-table-summary th:nth-child(5),
+.saphia-report-table-summary td:nth-child(5) {
+  width: 10% !important;
+  min-width: 65px !important;
+  text-align: center !important;
+  font-family: var(--font-mono) !important;
+}
+
+.saphia-report-table-summary th:nth-child(6),
+.saphia-report-table-summary td:nth-child(6),
+.saphia-report-table-summary th:nth-child(7),
+.saphia-report-table-summary td:nth-child(7) {
+  width: 12% !important;
+  min-width: 75px !important;
+  text-align: right !important;
+  font-family: var(--font-mono) !important;
+  padding-right: 12px !important;
+}
+
+/* =========================================================================
+   SAPHIA ENTERPRISE PRINT ENGINE (@media print)
+   Chuẩn hóa toàn diện mọi trang in báo cáo vừa vặn 100% khổ A4 (Portrait & Landscape)
+   ========================================================================= */
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 8mm 8mm 8mm 8mm;
+  }
+
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #FFFFFF !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    overflow: visible !important;
+    font-size: 9pt !important;
+  }
+
+  /* Ẩn triệt để tất cả các thành phần giao diện không phục vụ in */
+  .no-print,
+  header,
+  nav,
+  footer,
+  .qc-mobile-bottom-nav,
+  .app-switcher-modal,
+  #saphia-toast,
+  .saphia-table-scroll-btn,
+  #saphia-machine-eval-summary,
+  .saphia-machine-eval-card,
+  .saphia-print-machine-row,
+  .btn-ripple,
+  button:not(.khoi-in-trong button) {
+    display: none !important;
+  }
+
+  /* Loại bỏ hoàn toàn giới hạn chiều rộng, lề, bóng đổ và khung cuộn ngang */
+  main,
+  #root,
+  #root main,
+  .min-h-screen,
+  .print-area,
+  .overflow-x-auto,
+  div[class*="max-w-"],
+  div[class*="overflow-"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    float: none !important;
+  }
+
+  /* Cấu hình bảng in vừa khít 100% chiều ngang khổ A4, không bao giờ bị cắt cột */
+  table,
+  .print-area table,
+  .saphia-unified-report-table {
+    width: 100% !important;
+    max-width: 100% !important;
+    table-layout: fixed !important;
+    border-collapse: collapse !important;
+    page-break-inside: auto !important;
+    font-size: 8pt !important;
+    margin: 0 0 6mm 0 !important;
+  }
+
+  table thead {
+    display: table-header-group !important;
+  }
+
+  table tbody {
+    display: table-row-group !important;
+  }
+
+  table tr {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  table th,
+  table td,
+  .print-area table th,
+  .print-area table td,
+  .saphia-unified-report-table th,
+  .saphia-unified-report-table td {
+    border: 1px solid #000000 !important;
+    padding: 4px 5px !important;
+    font-size: 8pt !important;
+    line-height: 1.25 !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+    overflow-wrap: break-word !important;
+  }
+
+  table thead th,
+  .print-area table thead th,
+  .saphia-unified-report-table thead th {
+    background-color: #F1F5F9 !important;
+    color: #000000 !important;
+    font-weight: 700 !important;
+    font-size: 7.5pt !important;
+    text-align: center !important;
+    padding: 4px 3px !important;
+    -webkit-print-color-adjust: exact !important;
+  }
+
+  /* Bảng chi tiết báo cáo tổng hợp (7 cột vừa vặn hoàn hảo khổ A4 dọc) */
+  .saphia-report-table-detail {
+    table-layout: fixed !important;
+    width: 100% !important;
+  }
+  .saphia-report-table-detail th:nth-child(1),
+  .saphia-report-table-detail td:nth-child(1) { width: 5% !important; text-align: center !important; }
+  .saphia-report-table-detail th:nth-child(2),
+  .saphia-report-table-detail td:nth-child(2) { width: 41% !important; text-align: left !important; }
+  .saphia-report-table-detail th:nth-child(3),
+  .saphia-report-table-detail td:nth-child(3) { width: 14% !important; text-align: center !important; }
+  .saphia-report-table-detail th:nth-child(4),
+  .saphia-report-table-detail td:nth-child(4) { width: 10% !important; text-align: center !important; }
+  .saphia-report-table-detail th:nth-child(5),
+  .saphia-report-table-detail td:nth-child(5) { width: 10% !important; text-align: center !important; font-family: var(--font-mono) !important; }
+  .saphia-report-table-detail th:nth-child(6),
+  .saphia-report-table-detail td:nth-child(6) { width: 10% !important; text-align: center !important; font-family: var(--font-mono) !important; }
+  .saphia-report-table-detail th:nth-child(7),
+  .saphia-report-table-detail td:nth-child(7) { width: 10% !important; text-align: center !important; font-family: var(--font-mono) !important; font-weight: 700 !important; }
+
+  /* Bảng kết luận - thống kê chất lượng (7 cột vừa vặn và thẳng hàng cột số liệu) */
+  .saphia-report-table-summary {
+    table-layout: fixed !important;
+    width: 100% !important;
+  }
+  .saphia-report-table-summary th:nth-child(1),
+  .saphia-report-table-summary td:nth-child(1) { width: 22% !important; text-align: left !important; }
+  .saphia-report-table-summary th:nth-child(2),
+  .saphia-report-table-summary td:nth-child(2) { width: 26% !important; text-align: left !important; }
+  .saphia-report-table-summary th:nth-child(3),
+  .saphia-report-table-summary td:nth-child(3) { width: 10% !important; text-align: center !important; font-family: var(--font-mono) !important; }
+  .saphia-report-table-summary th:nth-child(4),
+  .saphia-report-table-summary td:nth-child(4) { width: 10% !important; text-align: center !important; font-family: var(--font-mono) !important; }
+  .saphia-report-table-summary th:nth-child(5),
+  .saphia-report-table-summary td:nth-child(5) { width: 10% !important; text-align: center !important; font-family: var(--font-mono) !important; }
+  .saphia-report-table-summary th:nth-child(6),
+  .saphia-report-table-summary td:nth-child(6) { width: 11% !important; text-align: center !important; font-family: var(--font-mono) !important; }
+  .saphia-report-table-summary th:nth-child(7),
+  .saphia-report-table-summary td:nth-child(7) { width: 11% !important; text-align: center !important; font-family: var(--font-mono) !important; }
+
+  /* Tiêu đề & thông tin báo cáo gọn gàng */
+  .print-area h2 {
+    font-size: 13pt !important;
+    margin-bottom: 2mm !important;
+    color: #000000 !important;
+    text-align: center !important;
+  }
+
+  .print-area h3 {
+    font-size: 10pt !important;
+    margin-top: 4mm !important;
+    margin-bottom: 2mm !important;
+    color: #000000 !important;
+  }
+
+  .print-area h3::before {
+    display: none !important;
+  }
+
+  .print-area p {
+    font-size: 8pt !important;
+    line-height: 1.3 !important;
+  }
+
+  .print-area p.text-\[9px\] {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    font-size: 8pt !important;
+    display: block !important;
+  }
+}
