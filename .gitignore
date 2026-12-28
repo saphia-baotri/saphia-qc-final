@@ -1,0 +1,14 @@
+node_modules/
+.wrangler/
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+migrations_data/
+.wrangler-test/
+.dev.vars
+.dev.vars.*
+*.xlsx
+*.sqlite
+*.sqlite3
