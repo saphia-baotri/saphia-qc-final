@@ -157,15 +157,41 @@ async function run() {
 
   // 7. mayGopCachViet: Gộp cách viết mã PO và tên xưởng
   console.log('\n7. Gộp cách viết mã PO và đơn vị gia công (mayGopCachViet):');
+  const dauVaoDiem = {
+    sanLuong: 300000, soLanTra: 2, tyLeLoi: 2, taiDien: 0,
+    capa: 'Đạt / Không đến hạn', tuanThu: 6, loaiTru: false
+  };
+  const luuDiem = (ky, ten, sua = {}) => rpc('kvSet', [token, 'qc-may-score:' + ky,
+    JSON.stringify({ ...dauVaoDiem, ...sua, ten }), true]);
+  const docDiem = async ky => {
+    const res = await rpc('kvGet', [token, 'qc-may-score:' + ky, true]);
+    return JSON.parse(res.v?.value || '[]');
+  };
+  const tenCu = 'XƯỞNG MAY B';
+  const tenMoi = 'CÔNG TY MAY B';
+  assert((await luuDiem('2026-10', tenCu.toLowerCase())).v === true, 'Lưu điểm xưởng theo cách viết cũ');
+  assert((await luuDiem('2026-11', tenCu)).v === true &&
+    (await luuDiem('2026-11', tenMoi, { tuanThu: 8 })).v === true, 'Lưu hai bản điểm trùng xưởng trong cùng kỳ');
+  const [diemCu] = await docDiem('2026-10');
   const mapGop = {
     po: { 'PO-HL-1': 'PO-HL-VIP' },
-    giaCong: { 'XƯỞNG MAY B': 'CÔNG TY MAY B' }
+    giaCong: { [tenCu]: tenMoi }
   };
   const resGop = await rpc('mayGopCachViet', [token, JSON.stringify(mapGop)]);
   assert(resGop.v && resGop.v.ok, 'mayGopCachViet thành công', resGop.v);
   assert(resGop.v.oPO >= 1, 'Đổi ít nhất 1 ô PO');
   assert(resGop.v.oGiaCong >= 1, 'Đổi ít nhất 1 ô Gia công');
   assert(resGop.v.danhMuc >= 1, 'Cập nhật danh mục cài đặt');
+  const planSauGop = (await rpc('mayKhoiDong', [token])).v.plan.find(p => p.id === 'KH-02');
+  assert(planSauGop?.tenGiaCong === tenMoi && planSauGop.slDangKy + planSauGop.slDieuChinh === 7800,
+    'Kế hoạch theo tên xưởng mới và giữ đúng tổng sản lượng sau điều chỉnh');
+  const diemThang10 = await docDiem('2026-10');
+  assert(diemThang10.length === 1 && diemThang10[0].ten === tenMoi && diemThang10[0].tongDiem === 81 &&
+    diemThang10[0].capNhatLuc === diemCu?.capNhatLuc && diemThang10[0].capNhatBoi === diemCu?.capNhatBoi,
+    'Điểm kỳ cũ chuyển sang tên mới, giữ nguyên điểm và thông tin lần chấm');
+  const diemThang11 = await docDiem('2026-11');
+  assert(diemThang11.length === 1 && diemThang11[0].ten === tenMoi && diemThang11[0].tongDiem === 83,
+    'Hai bản điểm cùng kỳ gộp thành một bản theo lần cập nhật mới nhất');
 
   // 8. mayXoaPhieu: Xóa phiếu
   console.log('\n8. Xóa phiếu May (mayXoaPhieu):');

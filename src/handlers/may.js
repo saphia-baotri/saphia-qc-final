@@ -4,7 +4,7 @@
  * Gộp cài đặt May vào chung bảng CaiDat (khoa = 'qc-may-settings', fallback 'qc-settings').
  */
 
-import { tinhDiemMay } from '../core/chamDiemMay.js';
+import { kyChamDiemMay, TIEN_TO_CHAM_DIEM_MAY, tinhDiemMay } from '../core/chamDiemMay.js';
 import { canhCua } from '../io/auth.js';
 import { loiRa } from '../core/loi.js';
 import { chChuanPhieuMay_, chChuanCaiDatMay_, chApDanhMucLoi_ } from '../core/chuanHoa/maLoi.js';
@@ -374,6 +374,7 @@ export async function mayGopCachViet(db, pt, mapJson) {
     const m = typeof mapJson === 'string' ? JSON.parse(mapJson) : mapJson;
     const mPO = (m && m.po) || {};
     const mGC = (m && m.giaCong) || {};
+    const stmtsChamDiem = await mayGopChamDiem_(db, mGC);
 
     let oPO = 0, oGiaCong = 0, keHoach = 0, danhMuc = 0;
 
@@ -447,6 +448,7 @@ export async function mayGopCachViet(db, pt, mapJson) {
     }
 
     // 3. Quét Danh mục cài đặt
+    const stmtsCaiDat = [];
     const s = await mayDocSettings(db);
     if (s && Array.isArray(s.contractors) && s.contractors.length) {
       const moi = [], daCo = Object.create(null);
@@ -462,15 +464,19 @@ export async function mayGopCachViet(db, pt, mapJson) {
       if (danhMuc) {
         moi.sort();
         s.contractors = moi;
-        await mayLuuSettingsNoiBo(db, s);
+        stmtsCaiDat.push(db.prepare("INSERT OR REPLACE INTO CaiDat (khoa, giaTri) VALUES ('qc-may-settings', ?)")
+          .bind(chChuanCaiDatMay_(JSON.stringify(s))));
       }
     }
 
     const allStmts = [...stmtsMay, ...stmtsPlan];
     const CHUNK = 50;
-    for (let i = 0; i < allStmts.length; i += CHUNK) {
+    let i = 0;
+    for (; i + CHUNK < allStmts.length; i += CHUNK) {
       await db.batch(allStmts.slice(i, i + CHUNK));
     }
+    const batchCuoi = [...allStmts.slice(i), ...stmtsCaiDat, ...stmtsChamDiem];
+    if (batchCuoi.length) await db.batch(batchCuoi);
 
     return {
       ok: true,
@@ -536,6 +542,58 @@ export async function mayLuuKeHoach(db, pt, planJson) {
   }
 }
 
+function maXuongChamDiem_(ten) {
+  return encodeURIComponent(ten.trim().normalize('NFC').toUpperCase());
+}
+
+async function mayGopChamDiem_(db, doiTen) {
+  const tenMoiTheoMa = new Map(Object.entries(doiTen).map(([cu, moi]) =>
+    [maXuongChamDiem_(cu), String(moi).trim()]));
+  if (!tenMoiTheoMa.size) return [];
+
+  const prefix = TIEN_TO_CHAM_DIEM_MAY;
+  const { results: rows } = await db.prepare('SELECT khoa, giaTri FROM CaiDat WHERE khoa >= ? AND khoa < ? ORDER BY khoa')
+    .bind(prefix, prefix.slice(0, -1) + ';').all();
+  const banGhiTheoKhoaMoi = new Map();
+  const khoaCu = new Set();
+  const tenChuanTheoKhoa = new Map();
+
+  for (const row of rows) {
+    const tach = row.khoa.indexOf(':', prefix.length);
+    if (tach === -1) continue;
+    const khoaKy = row.khoa.slice(0, tach);
+    if (!kyChamDiemMay(khoaKy)) continue;
+
+    const maCu = row.khoa.slice(tach + 1);
+    const diem = JSON.parse(row.giaTri);
+    const tenMoi = tenMoiTheoMa.get(maCu) ?? diem.ten;
+    const khoaMoi = khoaKy + ':' + maXuongChamDiem_(tenMoi);
+    if (tenMoi !== diem.ten || khoaMoi !== row.khoa) {
+      if (!tenMoi || tenMoi.length > 200 || /[\x00-\x1f\x7f]/.test(tenMoi)) {
+        throw new Error('Tên đơn vị sản xuất không hợp lệ.');
+      }
+      khoaCu.add(row.khoa);
+      tenChuanTheoKhoa.set(khoaMoi, tenMoi);
+    }
+
+    const moiNhat = banGhiTheoKhoaMoi.get(khoaMoi);
+    const cungLuc = diem.capNhatLuc === moiNhat?.diem.capNhatLuc;
+    if (!moiNhat || diem.capNhatLuc > moiNhat.diem.capNhatLuc || (cungLuc && khoaMoi === row.khoa)) {
+      banGhiTheoKhoaMoi.set(khoaMoi, { diem });
+    }
+  }
+
+  if (!tenChuanTheoKhoa.size) return [];
+  const xoa = [...khoaCu].filter(khoa => !tenChuanTheoKhoa.has(khoa));
+  const ghi = [...tenChuanTheoKhoa].map(([khoa, ten]) =>
+    [khoa, JSON.stringify({ ...banGhiTheoKhoaMoi.get(khoa).diem, ten })]);
+  return [
+    db.prepare('DELETE FROM CaiDat WHERE khoa IN (SELECT value FROM json_each(?))').bind(JSON.stringify(xoa)),
+    db.prepare(`INSERT OR REPLACE INTO CaiDat (khoa, giaTri)
+      SELECT json_extract(value, '$[0]'), json_extract(value, '$[1]') FROM json_each(?)`).bind(JSON.stringify(ghi))
+  ];
+}
+
 // Lưu mỗi xưởng theo kỳ bằng một khóa riêng để các lượt lưu độc lập không ghi đè nhau.
 export async function mayDocChamDiem(db, khoa) {
   const prefix = khoa + ':';
@@ -553,7 +611,7 @@ export async function mayGhiChamDiem(db, khoa, giaTri, nguoi) {
 
   const ketQua = tinhDiemMay(duLieu);
   const banGhi = { ten, ...ketQua, capNhatLuc: Date.now(), capNhatBoi: nguoi };
-  const khoaXuong = khoa + ':' + encodeURIComponent(ten.normalize('NFC').toUpperCase());
+  const khoaXuong = khoa + ':' + maXuongChamDiem_(ten);
   await db.prepare('INSERT OR REPLACE INTO CaiDat (khoa, giaTri) VALUES (?, ?)')
     .bind(khoaXuong, JSON.stringify(banGhi)).run();
 }
