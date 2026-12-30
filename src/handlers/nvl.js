@@ -29,7 +29,8 @@ import {
 } from '../core/soLotBtp.js';
 import { tenCap } from '../core/quyen.js';
 import { laTapTinNvl, docChuoi, ghiChuoi, xoaTep } from '../io/media.js';
-import { mayDuLieuKhoiDong, mayDocSettings, mayLuuSettingsNoiBo } from './may.js';
+import { mayDuLieuKhoiDong, mayDocSettings, mayLuuSettingsNoiBo, mayDocChamDiem, mayGhiChamDiem } from './may.js';
+import { kyChamDiemMay } from '../core/chamDiemMay.js';
 
 export const COT_JSON = ['thongTinThem', 'tieuChuan', 'rows', 'chiTietLoi', 'binhQuan'];
 
@@ -223,6 +224,7 @@ function thongDiepLoi_(e) {
 export async function kvGet(db, pt, khoa, dungChung, _xemLuuTru, env) {
   const ph = await canhCuaKv(db, pt, 'kvGet', khoa);
   try {
+    if (kyChamDiemMay(khoa)) return { value: JSON.stringify(await mayDocChamDiem(db, khoa)) };
     if (khoa === 'qcapp-entries') return { value: await docBaoCaoAll(db) };
     if (khoa === 'qcapp-settings') return await docCaiDat(db);
     if (khoa === 'qc-may-settings') {
@@ -249,6 +251,10 @@ export async function kvGet(db, pt, khoa, dungChung, _xemLuuTru, env) {
 export async function kvSet(db, pt, khoa, giaTri, dungChung, env) {
   const ph = await canhCuaKv(db, pt, 'kvSet', khoa);
   try {
+    if (kyChamDiemMay(khoa)) {
+      await mayGhiChamDiem(db, khoa, giaTri, ph.ten);
+      return true;
+    }
     if (khoa === 'qcapp-entries') {
       throw new Error('Đường ghi CẢ bảng BaoCao đã đóng để không ghi đè mất phiếu của người khác. Lưu một phiếu: luuPhieu.');
     }

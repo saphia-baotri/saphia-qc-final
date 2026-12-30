@@ -307,7 +307,7 @@
           }
         }
         const logo = await window.storage.get('qcapp-logo');
-        if (logo) unifiedCompanyLogo = logo;
+        unifiedCompanyLogo = typeof logo === 'string' ? logo : logo?.value || null;
       }
     } catch (e) {
       console.warn('loadUnifiedCompanyData error:', e);
@@ -339,15 +339,21 @@
           mst: data.mst,
           coLogo: typeof logoBase64 === 'string' ? (logoBase64 !== '') : (!!unifiedCompanyLogo)
         };
-        await window.storage.set('qcapp-settings', JSON.stringify(cd), true);
-
         if (logoBase64) {
-          await window.storage.set('qcapp-logo', logoBase64);
+          if (!(await window.storage.set('qcapp-logo', logoBase64))) {
+            throw new Error('Máy chủ chưa xác nhận lưu logo.');
+          }
           unifiedCompanyLogo = logoBase64;
         } else if (logoBase64 === '') {
           await window.storage.delete('qcapp-logo');
           unifiedCompanyLogo = null;
         }
+        if (!(await window.storage.set('qcapp-settings', JSON.stringify(cd), true))) {
+          throw new Error('Máy chủ chưa xác nhận lưu thông tin công ty.');
+        }
+        window.dispatchEvent(new CustomEvent('qc:thuong-hieu-da-luu', {
+          detail: { congTy: cd.congTy, logo: unifiedCompanyLogo }
+        }));
       }
 
       // 2. Đồng bộ sang phân hệ May
@@ -551,7 +557,7 @@
           <button type="button" class="saphia-subtab-btn" data-may="donvi">Đơn vị gia công / Xưởng may</button>
           <button type="button" class="saphia-subtab-btn" data-may="aql">Bảng mức AQL 3 cấp</button>
           <button type="button" class="saphia-subtab-btn" data-may="loi">Danh mục mã lỗi May</button>
-          <button type="button" class="saphia-subtab-btn" data-may="xeploai">Quy tắc xếp loại A/B/C/D</button>
+          <button type="button" class="saphia-subtab-btn" data-may="xeploai">Ngưỡng cảnh báo tỷ lệ lỗi</button>
           <button type="button" class="saphia-subtab-btn" data-may="banner">Ảnh nền thanh tiêu đề</button>
         </div>
       `;
@@ -800,7 +806,7 @@
         (key === 'donvi' && text.includes('đơn vị sản xuất')) ||
         (key === 'aql' && text.includes('bảng mức aql')) ||
         (key === 'loi' && text.includes('lỗi nghiêm trọng')) ||
-        (key === 'xeploai' && text.includes('xếp hạng theo fail')) ||
+        (key === 'xeploai' && text.includes('cảnh báo màu theo tỷ lệ lỗi')) ||
         (key === 'banner' && text.includes('ảnh nền thanh tiêu đề'))
       ) {
         card.scrollIntoView({ behavior: 'smooth', block: 'start' });

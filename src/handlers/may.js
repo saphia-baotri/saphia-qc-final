@@ -4,6 +4,7 @@
  * Gộp cài đặt May vào chung bảng CaiDat (khoa = 'qc-may-settings', fallback 'qc-settings').
  */
 
+import { tinhDiemMay } from '../core/chamDiemMay.js';
 import { canhCua } from '../io/auth.js';
 import { loiRa } from '../core/loi.js';
 import { chChuanPhieuMay_, chChuanCaiDatMay_, chApDanhMucLoi_ } from '../core/chuanHoa/maLoi.js';
@@ -531,6 +532,28 @@ export async function mayLuuKeHoach(db, pt, planJson) {
   } catch (err) {
     return loiRa(err);
   }
+}
+
+// Lưu mỗi xưởng theo kỳ bằng một khóa riêng để các lượt lưu độc lập không ghi đè nhau.
+export async function mayDocChamDiem(db, khoa) {
+  const prefix = khoa + ':';
+  const rows = await db.prepare('SELECT giaTri FROM CaiDat WHERE khoa >= ? AND khoa < ? ORDER BY khoa')
+    .bind(prefix, khoa + ';').all();
+  return (rows.results || []).map(row => JSON.parse(row.giaTri));
+}
+
+export async function mayGhiChamDiem(db, khoa, giaTri, nguoi) {
+  const duLieu = typeof giaTri === 'string' ? JSON.parse(giaTri) : giaTri;
+  const ten = typeof duLieu?.ten === 'string' ? duLieu.ten.trim() : '';
+  if (!ten || ten.length > 200 || /[\x00-\x1f\x7f]/.test(ten)) {
+    throw new Error('Tên đơn vị sản xuất không hợp lệ.');
+  }
+
+  const ketQua = tinhDiemMay(duLieu);
+  const banGhi = { ten, ...ketQua, capNhatLuc: Date.now(), capNhatBoi: nguoi };
+  const khoaXuong = khoa + ':' + encodeURIComponent(ten.normalize('NFC').toUpperCase());
+  await db.prepare('INSERT OR REPLACE INTO CaiDat (khoa, giaTri) VALUES (?, ?)')
+    .bind(khoaXuong, JSON.stringify(banGhi)).run();
 }
 
 /**

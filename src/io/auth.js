@@ -256,7 +256,7 @@ export async function canhCua(db, pt, viec) {
 
 export async function canhCuaKv(db, pt, viec, khoa) {
   const ph = await canhCua(db, pt, viec);
-  const can = quyenTheoKhoaKv(khoa);
+  const can = quyenTheoKhoaKv(khoa, viec);
   if (Number(ph.cap) > Number(can)) {
     throw loiCo(MA_KHONG_DU_QUYEN, 'Chỉ ' + tenCap(can) + ' được sửa "' + String(khoa) + '".');
   }

@@ -3,6 +3,8 @@
  * Cấp: 0 = Trưởng phòng QC, 1 = Tổ trưởng QC, 2 = Nhân viên QC
  */
 
+import { TIEN_TO_CHAM_DIEM_MAY } from './chamDiemMay.js';
+
 export const MA_PHIEN_THIEU = 'PHIEN_THIEU';
 export const MA_PHIEN_KHONG_HOP_LE = 'PHIEN_KHONG_HOP_LE';
 export const MA_PHIEN_HET_HAN = 'PHIEN_HET_HAN';
@@ -50,8 +52,9 @@ export function tenCap(cap) {
   return n === 0 ? 'Trưởng phòng QC' : n === 1 ? 'Tổ trưởng QC' : 'Nhân viên QC';
 }
 
-export function quyenTheoKhoaKv(khoa) {
+export function quyenTheoKhoaKv(khoa, viec) {
   const k = String(khoa || '');
+  if (k.startsWith(TIEN_TO_CHAM_DIEM_MAY)) return viec === 'kvGet' ? 2 : 0;
   if (k === 'qcapp-settings' || k === 'qc-may-settings') return 0;
   return 2;
 }
