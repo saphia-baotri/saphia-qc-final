@@ -133,12 +133,6 @@ header .text-white\/75 {
   background: #FFFFFF;
 }
 
-.saphia-brand-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.2;
-}
-
 .saphia-brand-title {
   display: flex;
   align-items: center;
@@ -163,38 +157,8 @@ header .text-white\/75 {
   letter-spacing: 0.02em;
 }
 
-.saphia-brand-sub {
-  font-size: 10.5px;
-  color: var(--text-muted) !important;
-  font-weight: 500;
-}
-
-/* Header right-actions container: collapse any raw text nodes (like NVL/Cong Doan's un-nested 'Dữ liệu dùng chung') */
-header .ml-auto {
-  font-size: 0 !important;
-  line-height: 0 !important;
-  color: transparent !important;
-}
-
-.saphia-custom-ui {
-  font-size: 12px !important;
-  line-height: 1.5 !important;
-  color: var(--text-primary) !important;
-}
-
-/* Hide all original elements inside header when unified custom UI is present */
-header .ml-auto > *:not(.saphia-custom-ui),
-header .ml-auto > button:not(.saphia-custom-btn),
-header .saphia-hidden-orig,
-header .saphia-brand-wrapper ~ div:not(.ml-auto),
-header .saphia-brand-wrapper ~ div.w-9.h-9,
-header .saphia-brand-wrapper ~ div.w-10.h-10 {
-  display: none !important;
-}
-
 /* Topbar Header Action Buttons (Phân hệ, Đăng xuất, Cập nhật, etc.) */
-.saphia-custom-btn,
-.app-switcher-trigger {
+.saphia-custom-btn {
   background-color: #FFFFFF !important;
   color: var(--text-secondary) !important;
   border: 1px solid var(--border-color) !important;
@@ -211,15 +175,8 @@ header .saphia-brand-wrapper ~ div.w-10.h-10 {
   transition: all 0.15s ease !important;
 }
 
-.app-switcher-trigger {
-  width: 28px !important;
-  height: 28px !important;
-  padding: 0 !important;
-}
-
 header button:not(nav button):hover,
-.saphia-custom-btn:hover,
-.app-switcher-trigger:hover {
+.saphia-custom-btn:hover {
   background-color: var(--bg-hover) !important;
   color: var(--text-primary) !important;
   border-color: var(--border-strong) !important;
@@ -252,40 +209,6 @@ header span.rounded-full {
   border-radius: 9999px !important;
   margin-left: 4px !important;
   font-weight: 600 !important;
-}
-
-.saphia-telemetry-status {
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 4px !important;
-  font-size: 11.5px !important;
-  color: var(--text-muted) !important;
-  font-weight: 500 !important;
-  white-space: nowrap !important;
-  margin: 0 2px !important;
-}
-
-header .text-right,
-header .ml-auto > div {
-  font-size: 11px !important;
-  line-height: 1.2 !important;
-}
-
-header .text-right .font-semibold,
-header .ml-auto > div > .font-semibold {
-  font-size: 12px !important;
-  color: var(--text-primary) !important;
-}
-
-/* Live Telemetry / Sync Indicator */
-header .telemetry-sync-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 9999px;
-  background-color: var(--andon-green);
-  display: inline-block;
-  margin-right: 5px;
-  box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.2);
 }
 
 /* Navigation Tab Bar — Compact & Modern Underline */
@@ -655,202 +578,6 @@ button {
     position: static !important;
     box-shadow: none !important;
   }
-}
-
-/* Mobile Bottom Navigation Bar (Screens < 768px) */
-@media (max-width: 767px) {
-  /* Add padding bottom so content isn't covered by bottom nav */
-  body {
-    padding-bottom: calc(88px + env(safe-area-inset-bottom, 16px)) !important;
-  }
-
-  main,
-  #root main,
-  .min-h-screen > main {
-    padding-bottom: calc(100px + env(safe-area-inset-bottom, 20px)) !important;
-  }
-
-  /* Make sure sticky bottom summary / action bars dock nicely ABOVE the mobile bottom nav */
-  .lg\:hidden.sticky.bottom-0,
-  div[class*="sticky bottom-0"],
-  .qc-mobile-sticky-actions {
-    bottom: calc(56px + env(safe-area-inset-bottom, 0px)) !important;
-    z-index: 50 !important;
-  }
-
-  .qc-mobile-bottom-nav {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: calc(56px + env(safe-area-inset-bottom, 0px));
-    padding-bottom: env(safe-area-inset-bottom, 0px);
-    background: rgba(255, 255, 255, 0.98);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-top: 1px solid var(--border-color);
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
-    z-index: 999;
-    box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.04);
-  }
-
-  .qc-bottom-tab-btn {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 6px 0;
-    background: transparent;
-    border: none;
-    color: var(--text-muted);
-    font-size: 11px;
-    font-weight: 500;
-    gap: 3px;
-    cursor: pointer;
-    touch-action: manipulation;
-    -webkit-tap-highlight-color: transparent;
-    transition: color 0.15s ease;
-  }
-
-  .qc-bottom-tab-btn:active {
-    transform: scale(0.96);
-  }
-
-  .qc-bottom-tab-btn.active {
-    color: var(--brand-sapphire) !important;
-    font-weight: 700 !important;
-  }
-
-  .qc-bottom-tab-btn svg {
-    width: 20px;
-    height: 20px;
-    transition: transform 0.15s ease, stroke 0.15s ease;
-  }
-
-  .qc-bottom-tab-btn.active svg {
-    transform: scale(1.1);
-    stroke: var(--brand-sapphire) !important;
-  }
-
-  /* Sticky Action Bar on Mobile Form Editing */
-  .qc-mobile-sticky-actions {
-    position: fixed;
-    bottom: calc(56px + env(safe-area-inset-bottom, 0px));
-    left: 0;
-    right: 0;
-    padding: 8px 12px;
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(10px);
-    border-top: 1px solid var(--border-color);
-    display: flex;
-    gap: 8px;
-    z-index: 998;
-    box-shadow: 0 -4px 12px rgba(15, 23, 42, 0.06);
-  }
-
-  /* Hide redundant header nav on mobile when bottom nav is active */
-  header nav {
-    padding-top: 2px !important;
-    padding-bottom: 2px !important;
-  }
-}
-
-/* Desktop styles: Hide mobile bottom nav */
-@media (min-width: 768px) {
-  .qc-mobile-bottom-nav,
-  .qc-mobile-sticky-actions {
-    display: none !important;
-  }
-}
-
-/* App Switcher Dropdown Modal */
-.app-switcher-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(15, 23, 42, 0.4);
-  backdrop-filter: blur(4px);
-  z-index: 1000;
-  display: flex;
-  align-items: flex-start;
-  justify-content: flex-end;
-  padding: 60px 16px 16px;
-}
-
-.app-switcher-panel {
-  width: 320px;
-  background: #FFFFFF;
-  border-radius: var(--radius-card);
-  border: 1px solid var(--border-color);
-  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.15);
-  overflow: hidden;
-}
-
-.app-switcher-header {
-  padding: 12px 16px;
-  border-bottom: 1px solid var(--border-color);
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--text-muted);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.app-switcher-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  padding: 12px;
-}
-
-.app-switcher-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding: 12px 8px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-color);
-  background: #FFFFFF;
-  text-decoration: none;
-  color: var(--text-primary);
-  font-size: 12px;
-  font-weight: 600;
-  gap: 6px;
-  transition: all 0.15s ease;
-}
-
-.app-switcher-item:hover {
-  background: var(--bg-subtle);
-  border-color: var(--brand-sapphire-border);
-  color: var(--brand-sapphire);
-}
-
-.app-switcher-item.active {
-  background: var(--brand-sapphire-bg);
-  border-color: var(--brand-sapphire);
-  color: var(--brand-navy);
-}
-
-.app-switcher-icon {
-  width: 28px;
-  height: 28px;
-  border-radius: 6px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--bg-subtle);
-  color: var(--brand-navy);
-}
-
-.app-switcher-item.active .app-switcher-icon {
-  background: var(--brand-navy);
-  color: #FFFFFF;
 }
 
 /* Quick Toast Notification for mobile / actions */
@@ -1327,8 +1054,6 @@ table thead.sticky.top-0 th {
   header,
   nav,
   footer,
-  .qc-mobile-bottom-nav,
-  .app-switcher-modal,
   #saphia-toast,
   .saphia-table-scroll-btn,
   #saphia-machine-eval-summary,

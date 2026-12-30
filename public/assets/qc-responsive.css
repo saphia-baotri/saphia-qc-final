@@ -1,0 +1,303 @@
+/* Layout for the existing QC screens on desktop and touch devices. */
+#root {
+  --qc-content-width: 90rem;
+  --qc-tab-height: 2.5rem;
+  --qc-nav-edge: 2rem;
+  --qc-page-gutter: clamp(1rem, 2.5vw, 2rem);
+}
+
+#root main,
+#root .qc-header-row,
+#root header nav {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--qc-content-width);
+  min-width: 0;
+  margin-inline: auto;
+  padding-inline: var(--qc-page-gutter);
+}
+
+#root main > *,
+#root main .grid > *,
+#root main :is(.overflow-x-auto, .overflow-x-scroll) {
+  min-width: 0;
+}
+
+#root main :is(.overflow-x-auto, .overflow-x-scroll) {
+  max-width: 100%;
+  overscroll-behavior-inline: contain;
+}
+
+#root .qc-header-row,
+#root .qc-header-account,
+#root .saphia-session-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+#root .qc-header-row {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding-block: 0.625rem;
+}
+
+#root .qc-header-account {
+  flex-wrap: wrap;
+  margin-inline-start: auto;
+  gap: 0.625rem;
+}
+
+#root .saphia-brand-lockup,
+#root .saphia-user-identity {
+  min-width: 0;
+}
+
+#root .saphia-brand-title,
+#root .saphia-user-identity {
+  flex-wrap: wrap;
+}
+
+#root .qc-header-user {
+  overflow-wrap: anywhere;
+}
+
+#root .saphia-session-actions button {
+  justify-content: center;
+  white-space: nowrap;
+}
+
+#root .saphia-session-actions svg,
+#root .saphia-user-identity svg {
+  flex: none;
+}
+
+#root .saphia-session-actions .btn-phan-he {
+  background: var(--brand-sapphire-bg) !important;
+  border-color: var(--brand-sapphire-border) !important;
+  color: var(--brand-navy) !important;
+}
+
+#root .saphia-session-actions button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+#root header nav {
+  width: calc(100% - 2 * var(--qc-nav-edge));
+  max-width: calc(var(--qc-content-width) - 2 * var(--qc-nav-edge));
+  height: var(--qc-tab-height) !important;
+  min-height: var(--qc-tab-height) !important;
+  padding-inline: 0;
+  justify-content: flex-start;
+  scroll-behavior: auto;
+  overscroll-behavior-x: contain;
+}
+
+#root header nav button {
+  flex: 0 0 auto;
+  height: calc(var(--qc-tab-height) - 1px) !important;
+}
+
+/* Center tabs when there is room, with no overflow before the first tab. */
+#root header nav button:first-child {
+  margin-inline-start: auto;
+}
+
+#root header nav button:last-child {
+  margin-inline-end: auto;
+}
+
+#root .nav-scroll-overlay {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--qc-tab-height);
+  pointer-events: none;
+}
+
+#root .nav-scroll-overlay > div {
+  position: relative;
+  max-width: var(--qc-content-width);
+  height: 100%;
+  margin-inline: auto;
+}
+
+#root .nav-scroll-btn {
+  width: var(--qc-nav-edge);
+  height: calc(100% - 1px);
+}
+
+.qc-date-display {
+  display: none;
+}
+
+#root :is(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--brand-sapphire);
+  outline-offset: 2px;
+}
+
+@media (max-width: 767px) {
+  body {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  #root {
+    --qc-tab-height: 2.75rem;
+    --qc-nav-edge: 2.75rem;
+    --qc-page-gutter: max(0.75rem, env(safe-area-inset-left), env(safe-area-inset-right));
+  }
+
+  #root .qc-header-row {
+    display: block;
+  }
+
+  #root .saphia-brand-lockup {
+    display: flex;
+  }
+
+  #root .qc-header-account {
+    margin: 0.5rem 0 0;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  /* Let both header rows contribute their height before the tab bar. */
+  #root .qc-header-row:not([data-qc-module=portal]) .qc-header-account {
+    display: block;
+  }
+
+  #root .qc-header-row:not([data-qc-module=portal]) .saphia-session-actions {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0;
+    margin-top: 0.5rem;
+  }
+
+  #root .qc-header-row:not([data-qc-module=portal]) .saphia-session-actions button {
+    flex: 1 1 0px;
+    min-width: 0;
+  }
+
+  #root .qc-header-row:not([data-qc-module=portal]) .saphia-session-actions button + button {
+    margin-left: 0.375rem;
+  }
+
+  #root .saphia-session-actions button {
+    min-height: 2.75rem !important;
+    padding-inline: 0.25rem !important;
+  }
+
+  #root header nav button {
+    padding-inline: 0.5rem !important;
+  }
+
+  #root main .lg\:hidden.sticky.bottom-0 {
+    bottom: env(safe-area-inset-bottom, 0px);
+    z-index: 50;
+  }
+
+  #root main {
+    padding-top: 0.875rem;
+  }
+
+  #root main :is(input, select, textarea):not([type=checkbox], [type=radio], [type=hidden]) {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 2.75rem;
+    font-size: 1rem !important;
+  }
+
+  #root main input[type=date] {
+    display: inline-block;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  #root main input[type=date]::-webkit-date-and-time-value {
+    min-height: 1.25em;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  #root main select {
+    line-height: 1.25;
+  }
+
+  #root main :is(.flex, .inline-flex):has(> button):not(td *, th *) {
+    flex-wrap: wrap;
+  }
+
+  #root main button:not(td button, th button) {
+    min-height: 2.75rem;
+    max-width: 100%;
+  }
+
+  #root main :is(.overflow-x-auto, .overflow-x-scroll) > table {
+    width: max-content;
+    min-width: 100%;
+  }
+
+  #root main :is(.overflow-x-auto, .overflow-x-scroll) :is(td, th) button {
+    min-height: 2rem;
+  }
+}
+
+@media (max-width: 767px) and (pointer: coarse) {
+  .qc-date-field {
+    position: relative;
+    display: block;
+  }
+
+  #root main .qc-date-field input[type=date] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+  }
+
+  /* Keep the full field tappable in browsers with a separate picker indicator. */
+  .qc-date-field input::-webkit-calendar-picker-indicator {
+    position: absolute;
+    inset: 0;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  .qc-date-display {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    background: #fff;
+    color: var(--text-primary);
+    font-size: 1rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .qc-date-display svg {
+    flex: none;
+    color: var(--text-muted);
+  }
+
+  .qc-date-field input:focus + .qc-date-display {
+    border-color: var(--brand-sapphire);
+    box-shadow: 0 0 0 3px rgba(0, 149, 217, 0.15);
+  }
+
+  .qc-date-field input:disabled + .qc-date-display {
+    background: #f1f5f9;
+    color: var(--text-muted);
+  }
+}

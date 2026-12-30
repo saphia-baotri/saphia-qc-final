@@ -1,6 +1,6 @@
 /**
  * SAPPHIRE PACKAGING CO., LTD — QC ENTERPRISE UI MODERNIZER
- * Tối ưu Header thương hiệu, Thanh cuộn Tab bar, Mobile Bottom Bar, Table Colors & Trung tâm Cài đặt Hợp nhất
+ * Tối ưu Header thương hiệu, Thanh cuộn Tab bar, Table Colors & Trung tâm Cài đặt Hợp nhất
  */
 (function () {
   'use strict';
@@ -8,7 +8,6 @@
   function initModernizer() {
     enhanceHeader();
     enhanceLogin();
-    setupMobileBottomNav();
     setupTableSticky();
     enhanceUnifiedSettings();
   }
@@ -53,270 +52,16 @@
     loginForm.dataset.saphiaEnhanced = 'true';
   }
 
-  // Các biểu tượng SVG chuẩn công nghiệp
-  const ICONS = {
-    user: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>`,
-    phanHe: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>`,
-    dangXuat: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>`,
-    capNhat: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>`,
-    switcher: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="4" height="4" rx="1"></rect><rect x="10" y="3" width="4" height="4" rx="1"></rect><rect x="17" y="3" width="4" height="4" rx="1"></rect><rect x="3" y="10" width="4" height="4" rx="1"></rect><rect x="10" y="10" width="4" height="4" rx="1"></rect><rect x="17" y="10" width="4" height="4" rx="1"></rect><rect x="3" y="17" width="4" height="4" rx="1"></rect><rect x="10" y="17" width="4" height="4" rx="1"></rect><rect x="17" y="17" width="4" height="4" rx="1"></rect></svg>`
-  };
-
-  // Xác định phân hệ hiện tại: 'may' | 'nvl' | 'congdoan' | 'portal'
   function getCurrentModule() {
-    const mainText = (document.querySelector('main')?.textContent || '').toLowerCase();
-    if (mainText.includes('chọn phân hệ làm việc')) return 'portal';
-
-    const text = (document.title + ' ' + (document.querySelector('header')?.textContent || '')).toLowerCase();
-    if (text.includes('may túi') || text.includes('chất lượng may') || text.includes('qc may')) return 'may';
-
-    const activeHeaderBtn = document.querySelector('header nav button.border-white, header nav button.active');
-    const activeNavText = (activeHeaderBtn?.textContent || '').toLowerCase();
-    if (
-      activeNavText.includes('công đoạn') ||
-      activeNavText.includes('sợi') ||
-      activeNavText.includes('dệt') ||
-      activeNavText.includes('tráng ghép') ||
-      activeNavText.includes('cắt manh') ||
-      activeNavText.includes('cắt quai') ||
-      activeNavText.includes('container')
-    ) {
-      return 'congdoan';
-    }
-
-    return 'nvl';
+    return document.querySelector(".qc-header-row")?.dataset.qcModule || "nvl";
   }
 
-  // Trích xuất thông tin người dùng và phân quyền
-  function extractUserInfo(header) {
-    let name = '';
-    let role = 'Nhân viên QC';
-
-    try {
-      const phien = sessionStorage.getItem('qcapp-phien');
-      if (phien) {
-        const p = JSON.parse(phien);
-        if (p.ten) name = p.ten;
-        if (p.cap !== undefined) {
-          const c = Number(p.cap);
-          role = c === 0 ? 'Trưởng phòng QC' : c === 1 ? 'Tổ trưởng QC' : 'Nhân viên QC';
-        }
-      }
-    } catch (e) {}
-
-    if (!name) {
-      const candidates = header.querySelectorAll('.ml-auto .font-semibold, .ml-auto span.flex, .ml-auto > div');
-      for (const el of candidates) {
-        const t = (el.textContent || '').trim();
-        if (t && !t.includes('Dữ liệu') && !t.includes('Phân hệ') && !t.includes('Đăng xuất') && !t.includes('Cập nhật')) {
-          const firstWord = t.split(/[\s·\n]/)[0];
-          if (firstWord && firstWord.length >= 2 && firstWord.length <= 15) {
-            name = firstWord;
-            break;
-          }
-        }
-      }
-    }
-    if (!name) name = 'QUANTRI';
-
-    const roleCandidate = header.querySelector('.ml-auto span.rounded-full, .ml-auto .text-white\\/60, .ml-auto .saphia-user-badge');
-    if (roleCandidate) {
-      const r = roleCandidate.textContent.trim();
-      if (r && (r.includes('QC') || r.includes('Quản lý') || r.includes('Trưởng phòng') || r.includes('Tổ trưởng') || r.includes('Gia công'))) {
-        role = r;
-      }
-    }
-
-    return { name, role };
-  }
-
-  // 2. Tối ưu & Đồng nhất Header thương hiệu SAPHIA ở cả 3 phân hệ
   function enhanceHeader() {
-    const header = document.querySelector('header');
-    if (!header) return;
-
-    const currentMod = getCurrentModule();
-
-    // A. Đồng nhất Brand Lockup (bên trái)
-    unifyBrandLockup(header, currentMod);
-
-    // B. Đồng nhất Thanh tác vụ người dùng & Nút điều khiển (bên phải)
-    unifyRightActions(header, currentMod);
-
-    // C. Cài đặt thanh cuộn ngang menu tab
-    setupNavScroll(header);
+    const header = document.querySelector("#root header");
+    if (header) setupNavScroll(header);
   }
 
-  // Đồng nhất thương hiệu bên trái
-  function unifyBrandLockup(header, currentMod) {
-    const rowContainer = header.querySelector('.max-w-6xl') || header.querySelector('.max-w-5xl');
-    if (!rowContainer) return;
-
-    let moduleBadge = 'QA / QC';
-    if (currentMod === 'may') moduleBadge = 'QC MAY';
-    else if (currentMod === 'congdoan') moduleBadge = 'QC CÔNG ĐOẠN';
-    else if (currentMod === 'nvl') moduleBadge = 'QC NVL';
-    else if (currentMod === 'portal') moduleBadge = 'QA / QC';
-
-    // Ẩn tất cả các khối thương hiệu gốc bên trái
-    const oldCircles = rowContainer.querySelectorAll('div.w-9.h-9, div.w-10.h-10');
-    oldCircles.forEach(el => {
-      el.style.setProperty('display', 'none', 'important');
-      const leftBox = el.closest('.min-w-0') || el.parentElement;
-      if (leftBox && !leftBox.classList.contains('saphia-brand-wrapper') && !leftBox.classList.contains('ml-auto')) {
-        leftBox.style.setProperty('display', 'none', 'important');
-        leftBox.classList.add('saphia-hidden-orig');
-      }
-    });
-
-    let brandLockup = rowContainer.querySelector('.saphia-brand-lockup');
-    if (!brandLockup) {
-      const brandWrapper = document.createElement('div');
-      brandWrapper.className = 'saphia-brand-wrapper flex items-center min-w-0';
-      brandWrapper.innerHTML = `
-        <div class="saphia-brand-lockup" onclick="window.toggleAppSwitcher && window.toggleAppSwitcher(event)" style="cursor: pointer;" title="Bấm để đổi phân hệ SAPHIA">
-          <img src="/assets/saphia-logo.jpg" alt="Saphia Logo" class="saphia-brand-logo" onerror="this.style.display='none'" />
-          <div class="saphia-brand-text">
-            <div class="saphia-brand-title">
-              <span>SAPPHIRE PACKAGING</span>
-              <span class="saphia-badge-tag">${moduleBadge}</span>
-            </div>
-            <div class="saphia-brand-sub">Hệ thống Quản lý Chất lượng Toàn diện ▾</div>
-          </div>
-        </div>
-      `;
-      rowContainer.insertBefore(brandWrapper, rowContainer.firstChild);
-    } else {
-      const tag = brandLockup.querySelector('.saphia-badge-tag');
-      if (tag && tag.textContent !== moduleBadge) {
-        tag.textContent = moduleBadge;
-      }
-    }
-  }
-
-  // Đồng nhất thanh công cụ và danh tính bên phải
-  function unifyRightActions(header, currentMod) {
-    const rightActions = header.querySelector('.ml-auto');
-    if (!rightActions) return;
-
-    // Luôn luôn ẩn triệt để mọi phần tử con gốc của rightActions (tránh trùng lặp khi React render lại)
-    Array.from(rightActions.children).forEach(ch => {
-      if (!ch.classList.contains('saphia-custom-ui')) {
-        ch.style.setProperty('display', 'none', 'important');
-        ch.classList.add('saphia-hidden-orig');
-      }
-    });
-
-    // Làm sạch mọi raw text node thừa trực tiếp trong rightActions (như chuỗi 'Dữ liệu dùng chung' ở NVL & Công Đoạn)
-    Array.from(rightActions.childNodes).forEach(node => {
-      if (node.nodeType === Node.TEXT_NODE && node.nodeValue && node.nodeValue.trim().length > 0) {
-        node.nodeValue = '';
-      }
-    });
-
-    const { name, role } = extractUserInfo(header);
-    const stateKey = `${currentMod}:${name}:${role}`;
-
-    let customWrap = rightActions.querySelector('.saphia-custom-ui');
-    if (!customWrap) {
-      customWrap = document.createElement('div');
-      customWrap.className = 'saphia-custom-ui flex flex-wrap justify-end items-center gap-2 text-xs';
-      rightActions.appendChild(customWrap);
-    }
-
-    if (rightActions.dataset.saphiaUnified === stateKey && customWrap.children.length > 0) {
-      return;
-    }
-
-    customWrap.innerHTML = `
-      <div class="inline-flex items-center rounded-lg border border-slate-200 bg-slate-100 p-0.5 text-[11px] font-semibold">
-        <button type="button" onclick="window.switchAppModule('nvl')" class="px-2.5 py-1 rounded-md transition ${currentMod === 'nvl' ? 'bg-[#1E3A5F] text-white shadow-sm' : 'text-slate-600 hover:text-slate-900'}" title="Chuyển sang QC Nguyên vật liệu đầu vào">1. NVL</button>
-        <button type="button" onclick="window.switchAppModule('congdoan')" class="px-2.5 py-1 rounded-md transition ${currentMod === 'congdoan' ? 'bg-[#1E3A5F] text-white shadow-sm' : 'text-slate-600 hover:text-slate-900'}" title="Chuyển sang QC Bán thành phẩm Công đoạn">2. Công đoạn</button>
-        <button type="button" onclick="window.switchAppModule('may')" class="px-2.5 py-1 rounded-md transition ${currentMod === 'may' ? 'bg-[#1E3A5F] text-white shadow-sm' : 'text-slate-600 hover:text-slate-900'}" title="Chuyển sang QC Hàng May gia công">3. May</button>
-      </div>
-
-      <span class="saphia-user-identity flex items-center gap-1.5 text-xs text-slate-700 font-medium">
-        ${ICONS.user}
-        <span class="font-bold text-slate-800">${name}</span>
-        <span class="saphia-user-badge">${role}</span>
-      </span>
-
-      <button type="button" class="saphia-custom-btn btn-phan-he flex items-center gap-1" title="Chuyển đổi phân hệ làm việc">
-        ${ICONS.phanHe} <span>Phân hệ</span>
-      </button>
-
-      <button type="button" class="saphia-custom-btn btn-thoat flex items-center gap-1" title="Đăng xuất khỏi hệ thống">
-        ${ICONS.dangXuat} <span>Đăng xuất</span>
-      </button>
-
-      <button type="button" class="saphia-custom-btn btn-cap-nhat flex items-center gap-1" title="Tải lại dữ liệu mới nhất">
-        ${ICONS.capNhat} <span>Cập nhật</span>
-      </button>
-
-      <span class="saphia-telemetry-status">
-        <span class="telemetry-sync-dot"></span>
-        <span>Dữ liệu dùng chung</span>
-      </span>
-
-      <button type="button" class="saphia-custom-btn app-switcher-trigger flex items-center justify-center w-7 h-7 rounded-lg transition ml-0.5" title="Chuyển phân hệ SAPHIA">
-        ${ICONS.switcher}
-      </button>
-    `;
-
-    const btnPhanHe = customWrap.querySelector('.btn-phan-he');
-    const btnThoat = customWrap.querySelector('.btn-thoat');
-    const btnCapNhat = customWrap.querySelector('.btn-cap-nhat');
-    const btnSwitcher = customWrap.querySelector('.app-switcher-trigger');
-
-    btnPhanHe.onclick = (e) => {
-      e.preventDefault();
-      const orig = Array.from(rightActions.querySelectorAll('button:not(.saphia-custom-btn)'))
-        .find(b => (b.textContent || '').includes('Phân hệ') || (b.textContent || '').includes('Đổi phân hệ'));
-      if (orig) {
-        orig.click();
-      } else if (currentMod === 'portal') {
-        toggleAppSwitcher(e);
-      } else {
-        window.switchAppModule('portal');
-      }
-    };
-
-    btnThoat.onclick = (e) => {
-      e.preventDefault();
-      const orig = Array.from(rightActions.querySelectorAll('button:not(.saphia-custom-btn)'))
-        .find(b => (b.textContent || '').includes('Đăng xuất') || b.classList.contains('btn-thoat'));
-      if (orig) {
-        orig.click();
-      } else {
-        if (confirm('Bạn có chắc chắn muốn đăng xuất khỏi hệ thống?')) {
-          try { if (window.storage && window.storage.dangXuat) window.storage.dangXuat(); } catch (err) {}
-          try {
-            sessionStorage.removeItem('qcapp-phien');
-            sessionStorage.removeItem('qcapp-phan-he');
-          } catch (err) {}
-          window.location.reload();
-        }
-      }
-    };
-
-    btnCapNhat.onclick = (e) => {
-      e.preventDefault();
-      const svg = btnCapNhat.querySelector('svg');
-      if (svg) svg.classList.add('animate-spin');
-      const orig = Array.from(rightActions.querySelectorAll('button:not(.saphia-custom-btn)'))
-        .find(b => (b.textContent || '').includes('Cập nhật'));
-      if (orig) {
-        orig.click();
-        setTimeout(() => { if (svg) svg.classList.remove('animate-spin'); }, 1200);
-      } else {
-        setTimeout(() => window.location.reload(), 300);
-      }
-    };
-
-    btnSwitcher.onclick = toggleAppSwitcher;
-
-    rightActions.dataset.saphiaUnified = stateKey;
-  }
+  const activeNavTabs = new WeakMap();
 
   // Cài đặt thanh cuộn ngang & nút trượt trái/phải cho thanh menu tab bar
   function setupNavScroll(header) {
@@ -335,58 +80,52 @@
       overlay.className = 'nav-scroll-overlay pointer-events-none absolute left-0 right-0 bottom-0 h-[36px]';
       overlay.innerHTML = `
         <div class="max-w-6xl mx-auto relative h-full">
-          <button type="button" class="nav-scroll-btn nav-scroll-left is-hidden pointer-events-auto" title="Cuộn sang trái">
+          <button type="button" class="nav-scroll-btn nav-scroll-left is-hidden pointer-events-auto" title="Cuộn sang trái" aria-label="Cuộn menu sang trái">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
           </button>
-          <button type="button" class="nav-scroll-btn nav-scroll-right is-hidden pointer-events-auto" title="Cuộn sang phải">
+          <button type="button" class="nav-scroll-btn nav-scroll-right is-hidden pointer-events-auto" title="Cuộn sang phải" aria-label="Cuộn menu sang phải">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
           </button>
         </div>
       `;
       header.appendChild(overlay);
 
-      const btnLeft = overlay.querySelector('.nav-scroll-left');
-      const btnRight = overlay.querySelector('.nav-scroll-right');
-
-      btnLeft.addEventListener('click', (e) => {
-        e.preventDefault();
-        nav.scrollBy({ left: -280, behavior: 'smooth' });
-        setTimeout(updateNavArrows, 150);
-      });
-
-      btnRight.addEventListener('click', (e) => {
-        e.preventDefault();
-        nav.scrollBy({ left: 280, behavior: 'smooth' });
-        setTimeout(updateNavArrows, 150);
+      overlay.addEventListener('click', (e) => {
+        const button = e.target.closest('.nav-scroll-btn');
+        const currentNav = header.querySelector('nav');
+        if (!button || !currentNav) return;
+        const goLeft = button.classList.contains('nav-scroll-left');
+        const bounds = currentNav.getBoundingClientRect();
+        const tabs = Array.from(currentNav.children, tab => tab.getBoundingClientRect());
+        const nextTab = goLeft
+          ? tabs.reverse().find(tab => tab.left < bounds.left - 1)
+          : tabs.find(tab => tab.right > bounds.right + 1);
+        const offset = nextTab ? (goLeft ? nextTab.right - bounds.right : nextTab.left - bounds.left) : 0;
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        currentNav.scrollBy({
+          left: Math.abs(offset) > 1 ? offset : (goLeft ? -1 : 1) * currentNav.clientWidth,
+          behavior: reduceMotion ? 'auto' : 'smooth'
+        });
       });
     }
 
+    const btnLeft = overlay.querySelector('.nav-scroll-left');
+    const btnRight = overlay.querySelector('.nav-scroll-right');
+
     function updateNavArrows() {
-      if (!overlay) return;
-      const btnLeft = overlay.querySelector('.nav-scroll-left');
-      const btnRight = overlay.querySelector('.nav-scroll-right');
-      if (!btnLeft || !btnRight) return;
-
       const maxScroll = nav.scrollWidth - nav.clientWidth;
-      if (maxScroll <= 5) {
-        btnLeft.classList.add('is-hidden');
-        btnRight.classList.add('is-hidden');
-        return;
-      }
-
-      btnLeft.classList.toggle('is-hidden', nav.scrollLeft <= 8);
-      btnRight.classList.toggle('is-hidden', nav.scrollLeft >= maxScroll - 8);
+      btnLeft.classList.toggle('is-hidden', maxScroll <= 1 || nav.scrollLeft <= 1);
+      btnRight.classList.toggle('is-hidden', maxScroll <= 1 || nav.scrollLeft >= maxScroll - 1);
     }
 
     if (!nav.dataset.scrollBound) {
       nav.dataset.scrollBound = 'true';
 
       nav.addEventListener('scroll', updateNavArrows, { passive: true });
-      window.addEventListener('resize', updateNavArrows);
 
       // Cuộn bằng lăn chuột ngang
       nav.addEventListener('wheel', (e) => {
-        if (e.deltaY !== 0 && nav.scrollWidth > nav.clientWidth) {
+        if (e.deltaX === 0 && e.deltaY !== 0 && nav.scrollWidth > nav.clientWidth && !e.ctrlKey) {
           e.preventDefault();
           nav.scrollLeft += e.deltaY;
           updateNavArrows();
@@ -402,7 +141,9 @@
         startX = e.pageX - nav.offsetLeft;
         scrollLeftVal = nav.scrollLeft;
       });
-      window.addEventListener('mouseup', () => { isDown = false; });
+      const stopDrag = () => { isDown = false; };
+      nav.addEventListener('mouseup', stopDrag);
+      nav.addEventListener('mouseleave', stopDrag);
       nav.addEventListener('mousemove', (e) => {
         if (!isDown) return;
         e.preventDefault();
@@ -413,18 +154,22 @@
       });
     }
 
-    // Tự động cuộn tab Active vào tầm mắt khi mở trang
+    // Hiện trọn tab vừa chọn, kể cả khi chuyển từ thanh điều hướng dưới.
     const activeTab = nav.querySelector('button.border-white, button.active');
-    if (activeTab && !nav.dataset.scrolledOnce) {
-      nav.dataset.scrolledOnce = 'true';
-      setTimeout(() => {
-        activeTab.scrollIntoView({ inline: 'center', behavior: 'smooth' });
-        updateNavArrows();
-      }, 120);
-    } else {
-      updateNavArrows();
+    if (activeTab && activeNavTabs.get(nav) !== activeTab) {
+      activeNavTabs.set(nav, activeTab);
+      const tabBounds = activeTab.getBoundingClientRect();
+      const navBounds = nav.getBoundingClientRect();
+      if (tabBounds.left < navBounds.left) nav.scrollLeft += tabBounds.left - navBounds.left;
+      else if (tabBounds.right > navBounds.right) nav.scrollLeft += tabBounds.right - navBounds.right;
     }
+    updateNavArrows();
   }
+
+  window.addEventListener('resize', () => {
+    const header = document.querySelector('#root header');
+    if (header) setupNavScroll(header);
+  });
 
   // Helper chờ element xuất hiện trong React DOM (tối đa 2.5s)
   function waitForElement(finder, callback, maxTries) {
@@ -442,268 +187,20 @@
     }, 40);
   }
 
-  // 3. Hệ thống Chuyển đổi Phân hệ (App Switcher Router)
+  // Chuyển phân hệ từ các mục Cài đặt.
   window.switchAppModule = function (target) {
-    const overlay = document.getElementById('app-switcher-modal');
-    if (overlay) overlay.remove();
+    if (target !== "may" && target !== "nvl") return;
+    const currentModule = getCurrentModule();
+    if (target === currentModule) return;
 
-    const currentMod = getCurrentModule();
-
-    if (target === 'portal') {
-      if (currentMod === 'portal') {
-        showToast('Bạn đang ở màn hình Chọn phân hệ');
-        return;
-      }
-      const phanHeBtn = Array.from(document.querySelectorAll('header button')).find(b => (b.textContent || '').includes('Phân hệ') || (b.textContent || '').includes('Đổi phân hệ'));
-      if (phanHeBtn) {
-        phanHeBtn.click();
-      } else {
-        try { sessionStorage.setItem('qcapp-phan-he', 'chon'); } catch (e) {}
-        window.location.reload();
-      }
+    const findModule = () => document.querySelector(`button[data-qc-choose-module="${target}"]`);
+    if (currentModule === "portal") {
+      findModule()?.click();
       return;
     }
 
-    if (target === 'may') {
-      if (currentMod === 'may') {
-        showToast('Bạn đang ở phân hệ QC May');
-        return;
-      }
-      if (currentMod === 'portal') {
-        const mayCard = Array.from(document.querySelectorAll('main button, .grid button')).find(b => (b.textContent || '').includes('May'));
-        if (mayCard) mayCard.click();
-        return;
-      }
-      const phanHeBtn = Array.from(document.querySelectorAll('header button')).find(b => (b.textContent || '').includes('Phân hệ') || (b.textContent || '').includes('Đổi phân hệ'));
-      if (phanHeBtn) {
-        phanHeBtn.click();
-        waitForElement(() => {
-          return Array.from(document.querySelectorAll('main button, .grid button')).find(b => (b.textContent || '').includes('May'));
-        }, (mayCard) => {
-          mayCard.click();
-        });
-      }
-    } else if (target === 'nvl') {
-      if (currentMod === 'nvl') {
-        window.triggerNavTab('dashboard');
-        return;
-      }
-      if (currentMod === 'portal') {
-        const nvlCard = Array.from(document.querySelectorAll('main button, .grid button')).find(b => (b.textContent || '').includes('Nguyên vật liệu'));
-        if (nvlCard) nvlCard.click();
-        return;
-      }
-      const doiBtn = Array.from(document.querySelectorAll('header button')).find(b => (b.textContent || '').includes('Phân hệ') || (b.textContent || '').includes('Đổi phân hệ'));
-      if (doiBtn) {
-        doiBtn.click();
-        waitForElement(() => {
-          return Array.from(document.querySelectorAll('main button, .grid button')).find(b => (b.textContent || '').includes('Nguyên vật liệu'));
-        }, (nvlCard) => {
-          nvlCard.click();
-        });
-      }
-    } else if (target === 'congdoan') {
-      if (currentMod === 'congdoan') {
-        showToast('Bạn đang ở phân hệ QC Công đoạn');
-        return;
-      }
-      if (currentMod === 'portal') {
-        const cdCard = Array.from(document.querySelectorAll('main button, .grid button')).find(b => (b.textContent || '').includes('Công đoạn'));
-        if (cdCard) cdCard.click();
-        return;
-      }
-      if (currentMod === 'nvl') {
-        const cdNav = Array.from(document.querySelectorAll('header nav button')).find(b => {
-          const t = (b.textContent || '').toLowerCase();
-          return t.includes('công đoạn') || t.includes('sợi') || t.includes('dệt');
-        });
-        if (cdNav) {
-          cdNav.click();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-          return;
-        }
-      }
-      const doiBtn = Array.from(document.querySelectorAll('header button')).find(b => (b.textContent || '').includes('Phân hệ') || (b.textContent || '').includes('Đổi phân hệ'));
-      if (doiBtn) {
-        doiBtn.click();
-        waitForElement(() => {
-          return Array.from(document.querySelectorAll('main button, .grid button')).find(b => (b.textContent || '').includes('Công đoạn'));
-        }, (cdCard) => {
-          cdCard.click();
-        });
-      }
-    }
-  };
-
-  // Hiển thị Popup App Switcher
-  function toggleAppSwitcher(e) {
-    if (e) e.stopPropagation();
-    let overlay = document.getElementById('app-switcher-modal');
-    if (overlay) {
-      overlay.remove();
-      return;
-    }
-
-    const currentMod = getCurrentModule();
-    const isMayActive = currentMod === 'may';
-    const isCongDoanActive = currentMod === 'congdoan';
-    const isNvlActive = currentMod === 'nvl';
-    const isPortalActive = currentMod === 'portal';
-
-    overlay = document.createElement('div');
-    overlay.id = 'app-switcher-modal';
-    overlay.className = 'app-switcher-overlay';
-    overlay.innerHTML = `
-      <div class="app-switcher-panel" onclick="event.stopPropagation()">
-        <div class="app-switcher-header">
-          <span>Hệ thống Nhà máy SAPHIA</span>
-          <button type="button" class="text-slate-400 hover:text-slate-700 text-lg leading-none" onclick="document.getElementById('app-switcher-modal').remove()">&times;</button>
-        </div>
-        <div class="app-switcher-grid">
-          <a href="#" class="app-switcher-item ${isNvlActive ? 'active' : ''}" onclick="window.switchAppModule('nvl'); return false;">
-            <div class="app-switcher-icon">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
-            </div>
-            <span>QC Nguyên Vật Liệu</span>
-          </a>
-          <a href="#" class="app-switcher-item ${isCongDoanActive ? 'active' : ''}" onclick="window.switchAppModule('congdoan'); return false;">
-            <div class="app-switcher-icon" style="background: #15803D; color: #fff;">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
-            </div>
-            <span>QC Công Đoạn</span>
-          </a>
-          <a href="#" class="app-switcher-item ${isMayActive ? 'active' : ''}" onclick="window.switchAppModule('may'); return false;">
-            <div class="app-switcher-icon" style="background: #7C3AED; color: #fff;">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
-            </div>
-            <span>QC May Gia Công</span>
-          </a>
-          <a href="#" class="app-switcher-item ${isPortalActive ? 'active' : ''}" onclick="window.switchAppModule('portal'); return false;">
-            <div class="app-switcher-icon" style="background: #0095D9; color: #fff;">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
-            </div>
-            <span>Chọn Phân Hệ (Portal)</span>
-          </a>
-          <a href="https://saphia-bao-tri-v2.pages.dev" target="_blank" class="app-switcher-item" style="grid-column: span 2; border-color: #BAE6FD; background: #F0F9FF;">
-            <div class="app-switcher-icon" style="background: #23265A; color: #FFF;">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
-            </div>
-            <span>Hệ Thống Quản Lý Bảo Trì (CMMS) &rarr;</span>
-          </a>
-        </div>
-      </div>
-    `;
-    overlay.addEventListener('click', () => overlay.remove());
-    document.body.appendChild(overlay);
-  }
-  window.toggleAppSwitcher = toggleAppSwitcher;
-
-  // 4. Mobile Bottom Navigation Bar (Cố định đáy điện thoại)
-  function setupMobileBottomNav() {
-    if (document.getElementById('qc-bottom-nav')) return;
-
-    const nav = document.createElement('nav');
-    nav.id = 'qc-bottom-nav';
-    nav.className = 'qc-mobile-bottom-nav no-print';
-    nav.innerHTML = `
-      <button type="button" class="qc-bottom-tab-btn" data-target="dashboard" onclick="triggerNavTab('dashboard')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
-        <span>Tổng quan</span>
-      </button>
-      <button type="button" class="qc-bottom-tab-btn" data-target="nhap" onclick="triggerNavTab('nhap')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
-        <span>Tạo phiếu</span>
-      </button>
-      <button type="button" class="qc-bottom-tab-btn" data-target="ds" onclick="triggerNavTab('ds')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
-        <span>DS Phiếu</span>
-      </button>
-      <button type="button" class="qc-bottom-tab-btn" data-target="caidat" onclick="triggerNavTab('caidat')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
-        <span>Cài đặt</span>
-      </button>
-    `;
-    document.body.appendChild(nav);
-    updateBottomNavActiveState();
-  }
-
-  // Nhận diện chính xác mục nào đang active trên thanh taskbar
-  function getBottomNavTarget() {
-    const activeHeaderBtn = document.querySelector('header nav button.border-white, header nav button.active');
-    if (!activeHeaderBtn) return null;
-    const txt = (activeHeaderBtn.textContent || '').toLowerCase().trim();
-
-    // 1. KIỂM TRA "DANH SÁCH" ĐẦU TIÊN
-    if (txt.includes('danh sách')) {
-      return 'ds';
-    }
-
-    // 2. KIỂM TRA "TẠO PHIẾU" / "NHẬP LIỆU"
-    if (txt.includes('tạo phiếu') || txt.includes('nhập liệu') || (txt.includes('nhập') && !txt.includes('danh sách'))) {
-      return 'nhap';
-    }
-
-    // 3. KIỂM TRA "CÀI ĐẶT"
-    if (txt.includes('cài đặt')) {
-      return 'caidat';
-    }
-
-    // 4. KIỂM TRA "TỔNG QUAN" / "DASHBOARD" / "TỔNG KẾT" / "TỔNG HỢP"
-    if (txt.includes('dashboard') || txt.includes('tổng quan') || txt.includes('tổng kết') || txt.includes('tổng hợp')) {
-      return 'dashboard';
-    }
-
-    return null;
-  }
-
-  function updateBottomNavActiveState(explicitTarget) {
-    const target = typeof explicitTarget === 'string' ? explicitTarget : getBottomNavTarget();
-    document.querySelectorAll('.qc-bottom-tab-btn').forEach(btn => {
-      btn.classList.toggle('active', !!target && btn.dataset.target === target);
-    });
-  }
-
-  // Điều hướng khi người dùng chạm tab ở thanh taskbar phía dưới
-  window.triggerNavTab = function (tabKey) {
-    updateBottomNavActiveState(tabKey);
-
-    const navButtons = document.querySelectorAll('header nav button');
-    let matchedBtn = null;
-
-    for (const btn of navButtons) {
-      const text = (btn.textContent || '').toLowerCase().trim();
-
-      if (tabKey === 'ds' && text.includes('danh sách')) {
-        matchedBtn = btn;
-        break;
-      }
-      if (tabKey === 'nhap' && (text.includes('tạo phiếu') || text.includes('nhập liệu') || (text.includes('nhập') && !text.includes('danh sách')))) {
-        matchedBtn = btn;
-        break;
-      }
-      if (tabKey === 'caidat' && text.includes('cài đặt')) {
-        matchedBtn = btn;
-        break;
-      }
-      if (tabKey === 'dashboard' && (text.includes('dashboard') || text.includes('tổng quan') || text.includes('tổng kết') || text.includes('tổng hợp'))) {
-        matchedBtn = btn;
-        break;
-      }
-    }
-
-    if (matchedBtn) {
-      matchedBtn.click();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      setTimeout(updateBottomNavActiveState, 80);
-      setTimeout(updateBottomNavActiveState, 220);
-    } else {
-      if (tabKey === 'caidat') {
-        showToast('Mục Cài đặt chỉ dành cho Quản lý / Admin');
-      } else if (tabKey === 'dashboard') {
-        showToast('Chức năng Tổng quan không khả dụng ở màn hình này');
-      }
-      setTimeout(updateBottomNavActiveState, 100);
-    }
+    document.querySelector("header .btn-phan-he")?.click();
+    waitForElement(findModule, button => button.click());
   };
 
   // 5. Đồng bộ màu sắc, thanh cuộn ngang công nghiệp & Nút trượt cho bảng dữ liệu
@@ -1320,7 +817,6 @@
       enhanceHeader();
       enhanceLogin();
       setupTableSticky();
-      updateBottomNavActiveState();
       enhanceUnifiedSettings();
     });
   });
