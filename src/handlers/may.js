@@ -205,13 +205,14 @@ export async function mayDocEntriesAll(db) {
 }
 
 export async function mayDocPlan(db) {
-  const rows = await db.prepare("SELECT id, tenGiaCong, ky, poSo, slDangKy, ghiChu FROM MayKeHoach").all();
+  const rows = await db.prepare("SELECT id, tenGiaCong, ky, poSo, slDangKy, slDieuChinh, ghiChu FROM MayKeHoach").all();
   return (rows.results || []).map(p => ({
     id: String(p.id || ''),
     tenGiaCong: String(p.tenGiaCong || ''),
     ky: mayToPeriodStr_(p.ky),
     poSo: String(p.poSo || ''),
     slDangKy: Number(p.slDangKy) || 0,
+    slDieuChinh: Number(p.slDieuChinh) || 0,
     ghiChu: String(p.ghiChu || '')
   }));
 }
@@ -515,12 +516,13 @@ export async function mayLuuKeHoach(db, pt, planJson) {
     if (Array.isArray(plan) && plan.length) {
       for (const p of plan) {
         batch.push(
-          db.prepare("INSERT OR REPLACE INTO MayKeHoach (id, tenGiaCong, ky, poSo, slDangKy, ghiChu) VALUES (?, ?, ?, ?, ?, ?)").bind(
+          db.prepare("INSERT OR REPLACE INTO MayKeHoach (id, tenGiaCong, ky, poSo, slDangKy, slDieuChinh, ghiChu) VALUES (?, ?, ?, ?, ?, ?, ?)").bind(
             String(p.id || ''),
             String(p.tenGiaCong || ''),
             String(p.ky || ''),
             String(p.poSo || ''),
             Number(p.slDangKy) || 0,
+            Number(p.slDieuChinh) || 0,
             String(p.ghiChu || '')
           )
         );

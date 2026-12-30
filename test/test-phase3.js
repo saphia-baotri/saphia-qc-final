@@ -80,13 +80,15 @@ async function run() {
   console.log('\n4. Đăng ký sản lượng kế hoạch May (mayLuuKeHoach):');
   const planList = [
     { id: 'KH-01', tenGiaCong: 'XƯỞNG MAY A', ky: '2026-10', poSo: 'PO-MAY-100', slDangKy: 5000, ghiChu: 'Giao đợt 1' },
-    { id: 'KH-02', tenGiaCong: 'XƯỞNG MAY B', ky: '2026-10', poSo: 'PO-MAY-200', slDangKy: 8000, ghiChu: 'Giao đợt 2' }
+    { id: 'KH-02', tenGiaCong: 'XƯỞNG MAY B', ky: '2026-10', poSo: 'PO-MAY-200', slDangKy: 8000, slDieuChinh: -200, ghiChu: 'Giao đợt 2' }
   ];
   const resPlan = await rpc('mayLuuKeHoach', [token, JSON.stringify(planList)]);
   assert(resPlan.v && resPlan.v.ok, 'mayLuuKeHoach thành công');
 
   const resKdSauPlan = await rpc('mayKhoiDong', [token]);
   assert(resKdSauPlan.v.plan.length === 2, 'Kế hoạch đã được lưu và đọc lại đủ 2 dòng');
+  assert(resKdSauPlan.v.plan.find(p => p.id === 'KH-01')?.slDieuChinh === 0, 'Kế hoạch cũ thiếu sản lượng điều chỉnh mặc định bằng 0');
+  assert(resKdSauPlan.v.plan.find(p => p.id === 'KH-02')?.slDieuChinh === -200, 'Mở lại kế hoạch giữ phần sản lượng điều chỉnh âm');
 
   // 5. mayLuuPhieu: Lưu phiếu kiểm May kèm dòng lỗi
   console.log('\n5. Lưu phiếu kiểm May (mayLuuPhieu):');

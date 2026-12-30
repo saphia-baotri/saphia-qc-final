@@ -26,6 +26,12 @@ Mở `http://localhost:8788`. Lệnh `npm test` tự dựng D1 thử nghiệm tr
 
 Frontend dùng trực tiếp bundle `public/assets/app.js`. Công cụ `scripts/build-v2-frontend.mjs` dùng bản GAS @63 và đường dẫn của máy tạo bundle. Có thể chạy bản đã lưu trong `public/` ngay sau khi cài và khởi tạo D1.
 
+Với cơ sở dữ liệu đã tạo bằng schema cũ, chạy lệnh sau một lần để bổ sung cột sản lượng điều chỉnh trước khi cập nhật ứng dụng. Với D1 trên Cloudflare, dùng `--remote` thay cho `--local`. Cơ sở dữ liệu tạo mới từ `schema.sql` đã có cột này.
+
+```sh
+npx wrangler d1 execute saphia-qc-db --local --file=migrations/0001_may_ke_hoach_sl_dieu_chinh.sql
+```
+
 ## Cấu hình Cloudflare
 
 `wrangler.toml` khai báo D1 `DB` và R2 `MEDIA` dành cho mô phỏng local. Trước khi triển khai, điền ID D1 và tên bucket R2 phù hợp với môi trường đích. Đặt các biến bí mật cho API nhập tệp hoặc chẩn đoán trực tiếp trong Cloudflare khi cần. `seed-test.sql` chỉ dùng cho D1 cục bộ.

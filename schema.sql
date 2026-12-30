@@ -140,6 +140,7 @@ CREATE TABLE IF NOT EXISTS MayKeHoach (
   ky TEXT,
   poSo TEXT,
   slDangKy REAL,
+  slDieuChinh REAL NOT NULL DEFAULT 0,
   ghiChu TEXT
 );
 
